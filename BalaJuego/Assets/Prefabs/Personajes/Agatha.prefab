@@ -10143,7 +10143,7 @@ MonoBehaviour:
   rb2d: {fileID: 4773227239308888931}
   <playerInput>k__BackingField: {fileID: 22484205660860321}
   <playerLife>k__BackingField: {fileID: 3695692683640956151}
-  <playerShoot>k__BackingField: {fileID: 2356750998145561350}
+  <playerInteractor>k__BackingField: {fileID: 0}
   <maxSpeed>k__BackingField: 13
   <acceleration>k__BackingField: 60
   <groundDecceleration>k__BackingField: 80
@@ -10154,12 +10154,13 @@ MonoBehaviour:
   <normalGravity>k__BackingField: 8
   <fallGravity>k__BackingField: 10
   <jumpCutProportion>k__BackingField: 0.5
-  <rollAcceleration>k__BackingField: 860
-  <maxRollSpeed>k__BackingField: 200
-  <rollTime>k__BackingField: 0
+  <maxRollSpeed>k__BackingField: 30
+  <rollTime>k__BackingField: 0.4
   <rollAccelerationTimeProportion>k__BackingField: 0.1
-  <rollMaxSpeedTimeProportion>k__BackingField: 0.7
-  <rollDeccelerationTimeProportion>k__BackingField: 0.2
+  <rollMaxSpeedTimeProportion>k__BackingField: 0.8
+  <rollDeccelerationTimeProportion>k__BackingField: 0.1
+  <rollIFramesStartTimeProportion>k__BackingField: 0
+  <rollIFramesDurationProportion>k__BackingField: 0
   DEBUG_endOnWalkSpeed: 1
   DEBUG_dodgewhenwalkspeedismax: 0
   DEBUG_canDodgeHeavy: 0
