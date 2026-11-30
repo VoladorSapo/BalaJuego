@@ -137,4 +137,5 @@ IGameState _gameStateManager;
     {
         this.invincibility = invincibility;
     }
+    public bool isInvincible()=> invincibility;
 }

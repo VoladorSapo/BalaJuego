@@ -30,7 +30,7 @@ public class PlayerMove : MonoBehaviour
     
 
     [Header("Roll")]
-    [field: SerializeField] public float rollAcceleration { get; private set; }
+   // [field: SerializeField] public float rollAcceleration { get; private set; }
     [field: SerializeField] public float maxRollSpeed { get; private set; }
 
     [field: SerializeField] public float rollTime { get; private set; }
@@ -38,7 +38,8 @@ public class PlayerMove : MonoBehaviour
     [field: SerializeField, Range(0.00f, 1.00f)] public float rollAccelerationTimeProportion { get; private set; }
     [field: SerializeField, Range(0.00f, 1.00f)] public float rollMaxSpeedTimeProportion { get; private set; }
     [field: SerializeField, Range(0.00f, 1.00f)] public float rollDeccelerationTimeProportion { get; private set; }
-
+    [field: SerializeField, Range(0.00f, 1.00f)] public float rollIFramesStartTimeProportion { get; private set; }
+    [field: SerializeField, Range(0.00f, 1.00f)] public float rollIFramesDurationProportion { get; private set; }
 
     public bool DEBUG_endOnWalkSpeed;
     public bool DEBUG_dodgewhenwalkspeedismax;
