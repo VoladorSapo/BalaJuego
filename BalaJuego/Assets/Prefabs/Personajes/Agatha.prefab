@@ -10156,11 +10156,10 @@ MonoBehaviour:
   <jumpCutProportion>k__BackingField: 0.5
   <maxRollSpeed>k__BackingField: 30
   <rollTime>k__BackingField: 0.4
-  <rollAccelerationTimeProportion>k__BackingField: 0.1
-  <rollMaxSpeedTimeProportion>k__BackingField: 0.8
-  <rollDeccelerationTimeProportion>k__BackingField: 0.1
-  <rollIFramesStartTimeProportion>k__BackingField: 0
-  <rollIFramesDurationProportion>k__BackingField: 0
+  <rollAccelerationEndTimeProportion>k__BackingField: 0.1
+  <rollMaxSpeedEndTimeProportion>k__BackingField: 0.9
+  <rollIFramesStartTimeProportion>k__BackingField: 0.2
+  <rollIFramesDurationProportion>k__BackingField: 0.6
   DEBUG_endOnWalkSpeed: 1
   DEBUG_dodgewhenwalkspeedismax: 0
   DEBUG_canDodgeHeavy: 0
@@ -10173,7 +10172,7 @@ MonoBehaviour:
   <jumpBufferTime>k__BackingField: 0.3
   jumping: 0
   falling: 0
-  <maxFallVelocity>k__BackingField: 30
+  <maxFallVelocity>k__BackingField: 20
   Head: {fileID: 8567168156605546741}
   gunOBJ: {fileID: 1060920710229837519}
   anim: {fileID: 3044306764865592801}

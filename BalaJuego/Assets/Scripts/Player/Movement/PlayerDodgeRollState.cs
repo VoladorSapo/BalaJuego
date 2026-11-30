@@ -26,21 +26,15 @@ public class PlayerDodgeRollState : PlayerBaseState
         dodgeRollDirection = player.MoveX == 0 ? -(int)player.transform.localScale.x : player.MoveX;
         objspeed = player.maxRollSpeed * dodgeRollDirection;
         rollPhase = 1;
-        Debug.Log($"RollPhaseChange: {rollPhase}");
         rb2d.gravityScale = player.fallGravity * player.timeMagnitude;
         timePassed = 0;
-        Vector3 proportions = new Vector3(player.rollAccelerationTimeProportion, player.rollMaxSpeedTimeProportion, player.rollDeccelerationTimeProportion);
-        float sum = proportions.x + proportions.y + proportions.z;
-        proportions = proportions / sum;
-        for (int i = 1; i < 3; i++)
-        {
-            proportions[i] = proportions[i] + proportions[i - 1];
-        }
+        Vector2 proportions = new Vector2(player.rollAccelerationEndTimeProportion, player.rollMaxSpeedEndTimeProportion);
         phasesTimes = proportions * player.rollTime;
 
         dodgeRollIFramesTimes = new Vector2(player.rollIFramesStartTimeProportion, player.rollIFramesDurationProportion);
         dodgeRollIFramesTimes *= player.rollTime;
         useAcell = player.maxRollSpeed / phasesTimes[0];
+        Debug.Log($"RollPhase {rollPhase} {timePassed} {phasesTimes[0]}");
 
     }
     public override void FixedUpdate()
@@ -72,9 +66,9 @@ public class PlayerDodgeRollState : PlayerBaseState
         switch (rollPhase)
         {
             case 1:
-                //Debug.Log($"RollPhase {rollPhase} {timeInCurrentPhase} {phasesTimes[rollPhase - 1]}");
-                if (timePassed >= phasesTimes[rollPhase - 1])
+                if (timePassed >= phasesTimes[0])
                 {
+                   Debug.Log($"RollPhase {rollPhase} {timePassed} {phasesTimes[1]}");
 
                     rollPhase = 2;
                     //Debug.Log($"RollPhaseChange: {rollPhase}");
@@ -84,8 +78,10 @@ public class PlayerDodgeRollState : PlayerBaseState
             case 2:
                 //Debug.Log($"RollPhase {rollPhase} {timeInCurrentPhase} {phasesTimes[rollPhase - 1]}");
 
-                if (timePassed >= phasesTimes[rollPhase - 1])
+                if (timePassed >= phasesTimes[1])
                 {
+                    Debug.Log($"RollPhase {rollPhase} {timePassed} {player.rollTime}");
+
                     rollPhase = 3;
                     //useAcell = dodgeRollDirection * player.rollAcceleration;
                     if (player.DEBUG_endOnWalkSpeed)
@@ -96,7 +92,7 @@ public class PlayerDodgeRollState : PlayerBaseState
                     {
                         objspeed = 0;
                     }
-                    useAcell = player.maxRollSpeed /(phasesTimes[2] - phasesTimes[1]);
+                    useAcell = player.maxRollSpeed /(player.rollTime - timePassed);
 
                     //Debug.Log($"RollPhaseChange: {rollPhase}");
 
@@ -105,8 +101,10 @@ public class PlayerDodgeRollState : PlayerBaseState
             case 3:
                 //Debug.Log($"RollPhase {rollPhase} {timeInCurrentPhase} {phasesTimes[rollPhase - 1]}");
 
-                if ((timePassed >= phasesTimes[rollPhase - 1]))
+                if ((timePassed >= player.rollTime))
                 {
+                    Debug.Log($"RollPhase {rollPhase} {timePassed} {player.rollTime}");
+
                     rollPhase = 4;
                 }
                 break;

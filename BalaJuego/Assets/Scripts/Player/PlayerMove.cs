@@ -35,9 +35,8 @@ public class PlayerMove : MonoBehaviour
 
     [field: SerializeField] public float rollTime { get; private set; }
 
-    [field: SerializeField, Range(0.00f, 1.00f)] public float rollAccelerationTimeProportion { get; private set; }
-    [field: SerializeField, Range(0.00f, 1.00f)] public float rollMaxSpeedTimeProportion { get; private set; }
-    [field: SerializeField, Range(0.00f, 1.00f)] public float rollDeccelerationTimeProportion { get; private set; }
+    [field: SerializeField, Range(0.00f, 1.00f)] public float rollAccelerationEndTimeProportion { get; private set; }
+    [field: SerializeField, Range(0.00f, 1.00f)] public float rollMaxSpeedEndTimeProportion { get; private set; }
     [field: SerializeField, Range(0.00f, 1.00f)] public float rollIFramesStartTimeProportion { get; private set; }
     [field: SerializeField, Range(0.00f, 1.00f)] public float rollIFramesDurationProportion { get; private set; }
 
