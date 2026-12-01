@@ -19,8 +19,7 @@ public class PlayerInteractor : CharacterInteractor
     [SerializeField] LayerMask clickable;
 
     ObjectDetector<IInteractable> grabDetector;
-    botleDetector botleDetector;
-
+    IInteractable currentHoveredInteractable;
 
     public EnemyDetector stunedDetector;
 
@@ -63,6 +62,7 @@ public class PlayerInteractor : CharacterInteractor
     }
     protected override void Start()
     {
+        currentHoveredInteractable = null;
         textoaviso.enabled = false;
         hasBottle = false;
         executionCamera.SetActive(false);
@@ -89,29 +89,46 @@ public class PlayerInteractor : CharacterInteractor
         //    shootBufferTimeCurrent -= Time.deltaTime;   
         //}
         bool hasInteracted = false;
-        if (playerInput.InteractDown)
+        if (settingManager.Instance.gameConfiguration.interactableGameStates.Contains(stateManager.getState()))
         {
-            if (!reloading && canShoot && settingManager.Instance.gameConfiguration.interactableGameStates.Contains(stateManager.getState()))
+            RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero, Mathf.Infinity, clickable);
+            if (hit)
             {
-                RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero, Mathf.Infinity, clickable);
-                if (hit)
-                {
-                    IInteractable interactableObject = hit.collider.GetComponentInParent<IInteractable>();
-                    print(hit.collider.gameObject.name + " " + interactableObject + " " + grabDetector.reachableObjects.Contains(interactableObject));
+                IInteractable interactableObject = hit.collider.GetComponentInParent<IInteractable>();
+                print(hit.collider.gameObject.name + " " + interactableObject + " " + grabDetector.reachableObjects.Contains(interactableObject));
 
-                    if (interactableObject != null && grabDetector.reachableObjects.Contains(interactableObject) && interactableObject.CanInteract())
+                if (interactableObject != null && grabDetector.reachableObjects.Contains(interactableObject) && interactableObject.CanInteract())
+                {
+     
+                    if (currentHoveredInteractable != interactableObject)
+                    {
+                        if (currentHoveredInteractable != null)
+                        {
+                            currentHoveredInteractable.mouseOver(false);
+                        }
+                        interactableObject.mouseOver(true);
+                        currentHoveredInteractable = interactableObject;
+                    }
+                    if (playerInput.InteractDown && !reloading && canShoot)
                     {
                         hasInteracted = true;
-                        print("interact");
                         interactableObject.interact(this);
                     }
+                }
 
+            }
+            else
+            {
+                if (currentHoveredInteractable != null)
+                {
+                    currentHoveredInteractable.mouseOver(false);
+                    currentHoveredInteractable = null;
                 }
             }
         }
+        
         if (playerInput.ShootDown)
         {
-            print("shootpressed");
             if (!hasInteracted && !reloading && canShoot && settingManager.Instance.gameConfiguration.shootAndUseEquipmentStates.Contains(stateManager.getState()))
             {
                 if (currentEquipment != null)
@@ -273,6 +290,7 @@ public class PlayerInteractor : CharacterInteractor
         {
             StartCoroutine(waitTurnOFfBulletAdvice());
         }
+        currentHoveredInteractable = null;
         changePlayerGun(false);
         reloading = false;
         enemyMelee = null;

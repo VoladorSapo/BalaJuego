@@ -53,14 +53,9 @@ public class EventInteractable : MonoBehaviour, IInteractable
     {
         canInteractDefault = interactableActive;
         restart();
-        print("starteventinterat"+ gameObject.name);
         DestroyRespawnController respawnController = GetComponentInParent<DestroyRespawnController>();
         if (respawnController != null)
-        {
-            if (transform.parent != null)
-                print("subscribetorestart" + transform.parent.name);
-            else
-                print("subscribetorestart" + name); respawnController.subscribeToRespawnAction(restart);
+        { respawnController.subscribeToRespawnAction(restart);
         }
         ServiceLocator.Instance.Get<IGameState>().subscribeToStateChange(onStateChange);
     }
@@ -68,10 +63,7 @@ public class EventInteractable : MonoBehaviour, IInteractable
     {
         isSelect = false;
         interactableActive = canInteractDefault;
-        if(transform.parent!=null)
-        print("restarteventinterat" + transform.parent.name);
-        else
-            print("restarteventinterat" + name);
+      
 
     }
 
@@ -90,19 +82,19 @@ public class EventInteractable : MonoBehaviour, IInteractable
         }
     }
 
-    private void OnMouseOver()
-    {
-        if (inSelect() && CanInteract())
-        {
-            print("mouseEnter");
-            mouseEnter?.Invoke();
-        }
-    }
-    private void OnMouseExit()
-    {
-        print("mouseExit");
-        mouseLeave?.Invoke();
-    }
+    //private void OnMouseOver()
+    //{
+    //    if (inSelect() && CanInteract())
+    //    {
+    //        print("mouseEnter");
+    //        mouseEnter?.Invoke();
+    //    }
+    //}
+    //private void OnMouseExit()
+    //{
+    //    print("mouseExit");
+    //    mouseLeave?.Invoke();
+    //}
 
     public bool CanInteract()
     {
@@ -114,5 +106,20 @@ public class EventInteractable : MonoBehaviour, IInteractable
     }
 
     public void setInteractable(bool set) => interactableActive=set;
+
+    public void mouseOver(bool isOver)
+    {
+        if (isOver)
+        {
+            if (inSelect() && CanInteract())
+            {
+                mouseEnter?.Invoke();
+            }
+        }
+        else
+        {
+            mouseLeave?.Invoke();
+        }
+    }
 }
 

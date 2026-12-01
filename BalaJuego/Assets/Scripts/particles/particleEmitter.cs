@@ -102,7 +102,7 @@ public class particleEmitter : MonoBehaviour
         lastMat = mat;
         if (mat == null)
         {
-            Debug.Log("Error encontrando el material de Ground Cast");
+            //Debug.Log("Error encontrando el material de Ground Cast");
             return null;
         }
         if (!instantiatedParticles.ContainsKey(mat))

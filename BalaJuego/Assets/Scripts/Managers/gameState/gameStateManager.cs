@@ -98,7 +98,6 @@ public class gameStateManager : MonoBehaviour, IGameState
     {
         canPause = true;
         setState(IGameState.gameState.NormalTime);
-        print("setState");
 
     }
 }

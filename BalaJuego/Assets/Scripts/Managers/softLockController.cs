@@ -94,7 +94,6 @@ public class SoftLockController : MonoBehaviour,IsoftLock
     }
     void restart()
     {
-        print("restart");
         currentArea = null; 
         restart_Text.gameObject.SetActive(false);
     }

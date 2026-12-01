@@ -71,7 +71,6 @@ public class cameraController : MonoBehaviour
         float RightX = Mathf.Max(data.nextArea.endCollider.transform.position.x, data.endArea.startCollider.transform.position.x);
 
 
-        print("Rightx" + RightX);
         toPoints[0] = new Vector2(leftX, upY);
         toPoints[1] = new Vector2(leftX, downY);
         toPoints[2] = new Vector2(RightX, downY);

@@ -372,10 +372,10 @@ public class musicManager : MonoBehaviour
 
         if (clip == null)
         {
-            Debug.LogError($"El sonido '{soundName}' no se encontr� en la carpeta Resources/Sonidos.");
+          //  Debug.LogError($"El sonido '{soundName}' no se encontr� en la carpeta Resources/Sonidos.");
             return;
         }
-        print($"Poniendo sonido {soundName}");
+       // print($"Poniendo sonido {soundName}");
         AudioSource audioSource = GetAvailableAudioSource();
         audioSource.pitch = 1.0f;
         audioSource.clip = clip;
@@ -395,7 +395,7 @@ public class musicManager : MonoBehaviour
 
         if (clip == null)
         {
-            Debug.LogError($"El sonido '{soundName}' no se encontr� en la carpeta Resources/Sonidos.");
+           // Debug.LogError($"El sonido '{soundName}' no se encontr� en la carpeta Resources/Sonidos.");
             return;
         }
 
@@ -469,7 +469,6 @@ public class musicManager : MonoBehaviour
 
     public void changeTimeMagnitude(float value)
     {
-        print("change");
         if (value == 1)
         {
             pitchObjective = 1;

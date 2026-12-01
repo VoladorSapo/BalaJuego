@@ -69,8 +69,7 @@ public class animationEventCaller : MonoBehaviour
     public void gunSpawnBullet()
     {
 
-        print(GetComponentInParent<CharacterInteractor>());
-        print(GetComponentInParent<CharacterInteractor>().getGun());
+      
         GetComponentInParent<CharacterInteractor>().getGun().spawnBullet();
     }
     public void gunEndShoot()

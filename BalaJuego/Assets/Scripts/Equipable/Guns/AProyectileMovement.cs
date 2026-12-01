@@ -50,7 +50,6 @@ public abstract class AProyectileMovement :MonoBehaviour, IProyectile
     protected virtual void ActivateProyectile(CharacterInteractor shooter, Vector3 startPos)
     {
         transform.position = new Vector3(startPos.x, startPos.y, z);
-        print("ActivateEvent");
         activateEvent?.Invoke(shooter);
         isShot?.Invoke();
         musicManager.Instance.PlayDisparo();

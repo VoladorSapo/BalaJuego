@@ -45,7 +45,6 @@ public class BaseGun : ABaseEquipable, IGun
         DestroyRespawnController respawnController = GetComponent<DestroyRespawnController>();
         if (respawnController != null)
         {
-            print("restartgun");
             respawnController.subscribeToRespawnAction(restart);
         }
     }
@@ -86,7 +85,6 @@ public class BaseGun : ABaseEquipable, IGun
     }
     public virtual void spawnBullet()
     {
-        print($"currentBullets {character.name}: {currentBullets}");
         currentBullets--;
         if( currentBullets <= 0)
         {
@@ -107,7 +105,6 @@ public class BaseGun : ABaseEquipable, IGun
     }
     public virtual void restart()
     {
-        print("restartGUN");
         shooting = false;
         currentBullets = startBullets;
         if (bulletCount)

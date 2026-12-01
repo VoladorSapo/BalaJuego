@@ -11,14 +11,14 @@ public class AnimatorLayerManager : MonoBehaviour
     }
     public void PickLayer(string targetLayer)
     {
-        Debug.Log("PICK LAYER" + targetLayer);
+      //  Debug.Log("PICK LAYER" + targetLayer);
         ResetPickfromLayers();
         anim.SetLayerWeight(anim.GetLayerIndex(targetLayer), 1);
     }
     
     public void ResetPickfromLayers()
     {
-        print("resetpickfromlayers");
+      //  print("resetpickfromlayers");
         foreach (var layer in pickfromLayers)
         {
             anim.SetLayerWeight(anim.GetLayerIndex(layer), 0);

@@ -10,6 +10,8 @@ public interface IInteractable:IDetectable
 
     public bool inSelect();
 
+    public void mouseOver(bool isOver);
+
 
     bool CanInteract();
     void setInteractable(bool set);

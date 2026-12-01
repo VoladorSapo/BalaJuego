@@ -33,7 +33,6 @@ public class CharacterInteractor:MonoBehaviour, IDetectable
             }
         }
 
-        print("changeplayergun" + _hasAnything);
         playerGunChangeEvent.Invoke(new characterGunChangeData(_hasAnything, _equipment));
     }
     public void subscribeToPlayerGunChange(UnityAction<characterGunChangeData> response)
@@ -70,7 +69,7 @@ public class CharacterInteractor:MonoBehaviour, IDetectable
         currentEquipment.transform.parent = null;
         currentEquipment = null;
         animatorLayerManager.ResetPickfromLayers();
-        changePlayerGun(false);
+        changePlayerGun(shoot.getBullets()>0);
     }
 
     public GameObject getObj() => gameObject;

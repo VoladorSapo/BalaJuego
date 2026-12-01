@@ -29,7 +29,7 @@ public class TimeManager : MonoBehaviour,ITimeManager
     public void changeTimeMagnitude(float newMagnitude, bool inf = false)
     {
 
-        Debug.Log("Change Time " + newMagnitude);
+       // Debug.Log("Change Time " + newMagnitude);
         float cacheMagnitude = timeMagnitude;
         timeMagnitude = newMagnitude;
         currentTimeData = new timeData(cacheMagnitude, newMagnitude);

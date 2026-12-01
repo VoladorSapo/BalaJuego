@@ -65,7 +65,6 @@ public class LevelController : MonoBehaviour, ILevelController
         }
         else
         {
-            print("restart");
             reStart();
         }
     }

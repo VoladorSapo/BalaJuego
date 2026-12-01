@@ -19,7 +19,6 @@ public class StateMachine
         {
             ChangeState(transition.To,transition.allowPreExit,transition.Data);
         }
-        //Debug.Log(current?.State?.ToString());
         current?.State?.Update();
         if (current?.State?.ShouldEnd() == true)
         {
@@ -56,11 +55,7 @@ public class StateMachine
         }
         else
         {
-            foreach (string i in nodes.Keys)
-            {
-                Debug.Log(i);
-            }
-            Debug.Log(state.GetIdCode());
+
             current = nodes[state.GetIdCode()];
             current.State.SetUp(Data);
             current.State.OnEnter();
@@ -83,10 +78,8 @@ public class StateMachine
     }
     public void ForceEndState(IState state)
     {
-        Debug.Log("try end state"+state.GetType()+ current.State.GetType());
         if (state.GetType().Equals(current.State.GetType()))
         {
-            Debug.Log("end state");
             endState();
         }
     }
@@ -109,7 +102,6 @@ public class StateMachine
             previousState?.OnExit();
             if (nextState != null)
             {
-            //    Debug.Log(Data);
                 nextState.SetUp(Data);
             }
             nextState?.OnEnter();

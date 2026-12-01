@@ -245,7 +245,7 @@ public class PlayerMove : MonoBehaviour
     }
     public void restart()
     {
-        print("plyerRestart");
+     //   print("plyerRestart");
         transform.position = initialPos;
         gameObject.SetActive(true);
         Head.SetActive(true);
@@ -293,7 +293,6 @@ public class PlayerMove : MonoBehaviour
                 print("hola");
                 vel.x = 0;
             }
-            print(vel.x);
             rb2d.linearVelocity = vel;
         }
         else

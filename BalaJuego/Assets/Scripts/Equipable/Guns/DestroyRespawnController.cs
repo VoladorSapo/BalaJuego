@@ -21,7 +21,6 @@ public class DestroyRespawnController : MonoBehaviour
     {
         startPosition = transform.position;
         startRotation = transform.eulerAngles;
-        respawnAction += () => Debug.Log("listener fired"+name);
         startParent = transform.parent;
 
         timer = ServiceLocator.Instance.Get<ITimeManager>();
@@ -38,7 +37,6 @@ public class DestroyRespawnController : MonoBehaviour
     }
     public void InvokeRespawn()
     {
-        print("respawn"+name);
         if (destroy != null)
             StopCoroutine(destroy);
         transform.parent = startParent;

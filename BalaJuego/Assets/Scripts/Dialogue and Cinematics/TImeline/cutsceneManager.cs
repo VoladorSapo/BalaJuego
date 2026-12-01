@@ -102,7 +102,6 @@ public class cutsceneManager : MonoBehaviour,IcutsceneManager{
     private void Start()
     {
         skipCupstecenesBar = GameObject.FindWithTag("SkipUI").GetComponent<Image>();
-        print(GameObject.FindWithTag("SkipUI").gameObject.name);
         textoInstruccionSaltar = GameObject.FindWithTag("SkipAdvice").GetComponent<TMP_Text>();
     }
     public void endAnimation()

@@ -41,13 +41,12 @@ public class HeavyEnemyBehaviour: AEnemyBehaviour
         stateMachine.setDefaultState(idle);
         stateMachine.AddTransition(idle, startCharge, detectPlayer);
 
-        detectorManager.detectorDictionary["wall"].addDetectEvent((object o) => { print("HEAVYSTUN WITH"); print(o == null); life.addEffect(new StunEffect(false, wallStunDuration)); });
+        detectorManager.detectorDictionary["wall"].addDetectEvent((object o) => { life.addEffect(new StunEffect(false, wallStunDuration)); });
     }
     
     public override void restart(LevelAreaController _area)
     {
         finishCharging = false;
-        print("heavyRestart");
         base.restart(_area);
         detectorManager.detectorDictionary["wall"].gameObject.SetActive(false);
 
