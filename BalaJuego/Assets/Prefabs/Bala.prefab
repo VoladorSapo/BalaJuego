@@ -12521,6 +12521,7 @@ GameObject:
   - component: {fileID: 1859179985194995055}
   - component: {fileID: 7796712034074094139}
   - component: {fileID: 8566102992529787181}
+  - component: {fileID: 8766017880059777212}
   m_Layer: 7
   m_Name: Interactable
   m_TagString: Untagged
@@ -12685,8 +12686,26 @@ MonoBehaviour:
   onTimeStop:
     m_PersistentCalls:
       m_Calls: []
-  canInteract: 1
+  customCondition:
+    hasCustomCondition: 1
+    condition: {fileID: 8766017880059777212}
+  interactableActive: 1
   onlyInteractableOnce: 1
+--- !u!114 &8766017880059777212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5276558439313912093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a34febe830c6d4298ae0ccd150b2ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHasAmmoCondition
+  Opposite: 1
+  DefaultWhenUnvalid: 0
+  character: {fileID: 0}
 --- !u!1 &6537344418045284242
 GameObject:
   m_ObjectHideFlags: 0

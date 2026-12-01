@@ -12,12 +12,16 @@ public class DestroyRespawnController : MonoBehaviour
     Vector3 startRotation;
     SpriteRenderer spriteRenderer;
     Coroutine destroy;
+    private void Awake()
+    {
+        respawnAction = () => { };
 
+    }
     private void Start()
     {
         startPosition = transform.position;
         startRotation = transform.eulerAngles;
-        respawnAction = () => { };
+        respawnAction += () => Debug.Log("listener fired"+name);
         startParent = transform.parent;
 
         timer = ServiceLocator.Instance.Get<ITimeManager>();
@@ -34,6 +38,7 @@ public class DestroyRespawnController : MonoBehaviour
     }
     public void InvokeRespawn()
     {
+        print("respawn"+name);
         if (destroy != null)
             StopCoroutine(destroy);
         transform.parent = startParent;

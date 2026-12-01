@@ -46,11 +46,11 @@ public class TimestopEffects : MonoBehaviour
         }
         if  (e.currentMagnitude < 1)
         {
-            CallFadeOut();
+          //  CallFadeOut();
         }
         else
         {
-            CallFadeIn();
+            //CallFadeIn();
         }
     }
     private void CallWarp(object sender, timeData e)
@@ -102,8 +102,8 @@ public class TimestopEffects : MonoBehaviour
             StopCoroutine(fadeInCoroutine);
         }
         float targetIntensity = defaultIntensity;
-        if(gameObject.activeSelf)
-        fadeInCoroutine = StartCoroutine(FadeLightIntensity(backGroundLight.intensity, targetIntensity, fadeInTime));
+        if (gameObject.activeSelf)
+            fadeInCoroutine = StartCoroutine(FadeLightIntensity(backGroundLight.intensity, targetIntensity, fadeInTime));
     }
 
     private IEnumerator FadeLightIntensity(float v1, float v2, float time)

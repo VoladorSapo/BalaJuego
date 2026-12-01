@@ -157,7 +157,7 @@ public class PlayerInteractor : CharacterInteractor
         {
             stopBufferTimeCurrent = 0;
             textoaviso.enabled = false;
-            if (stateManager.getState() == IGameState.gameState.SlowDown && shoot.getBullets() == 0)
+            if (stateManager.getState() == IGameState.gameState.SlowDown)
             {
                 musicManager.Instance.PlaySound("snd_stopslowtime");
                 ServiceLocator.Instance.Get<ITimeManager>().changeTimeMagnitude(1);

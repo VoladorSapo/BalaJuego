@@ -114,6 +114,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   hitType: 2
   collisionParticleParent: {fileID: 0}
+  hitEnemyParticles: {fileID: 0}
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 2112
@@ -442,7 +443,10 @@ MonoBehaviour:
   onTimeStop:
     m_PersistentCalls:
       m_Calls: []
-  canInteract: 1
+  customCondition:
+    hasCustomCondition: 0
+    condition: {fileID: 0}
+  interactableActive: 1
   onlyInteractableOnce: 1
 --- !u!114 &1499912740795597831
 MonoBehaviour:

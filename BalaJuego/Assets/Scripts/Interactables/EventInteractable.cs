@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -16,10 +17,10 @@ public class EventInteractable : MonoBehaviour, IInteractable
     public UnityEvent mouseEnter;
     public UnityEvent mouseLeave;
     public UnityEvent<bool> onTimeStop;
-
-
     bool isSelect;
-   [SerializeField] private bool canInteract;
+   [SerializeField] CustomConditionWrapper customCondition;
+    [SerializeField] private bool interactableActive;
+
     [SerializeField] private bool onlyInteractableOnce = true;
 
     private bool canInteractDefault;
@@ -32,7 +33,7 @@ public class EventInteractable : MonoBehaviour, IInteractable
     {
         if (onlyInteractableOnce)
         {
-            canInteract = false;
+            interactableActive = false;
             mouseLeave?.Invoke();
         }
         interactEvent.Invoke(player);
@@ -50,17 +51,28 @@ public class EventInteractable : MonoBehaviour, IInteractable
 
     private void Start()
     {
-        canInteractDefault = canInteract;
+        canInteractDefault = interactableActive;
         restart();
+        print("starteventinterat"+ gameObject.name);
         DestroyRespawnController respawnController = GetComponentInParent<DestroyRespawnController>();
         if (respawnController != null)
-            respawnController.subscribeToRespawnAction(restart);
+        {
+            if (transform.parent != null)
+                print("subscribetorestart" + transform.parent.name);
+            else
+                print("subscribetorestart" + name); respawnController.subscribeToRespawnAction(restart);
+        }
         ServiceLocator.Instance.Get<IGameState>().subscribeToStateChange(onStateChange);
     }
     public void restart()
     {
         isSelect = false;
-        canInteract = canInteractDefault;
+        interactableActive = canInteractDefault;
+        if(transform.parent!=null)
+        print("restarteventinterat" + transform.parent.name);
+        else
+            print("restarteventinterat" + name);
+
     }
 
     private void onStateChange(object sender, stateData e)
@@ -68,7 +80,8 @@ public class EventInteractable : MonoBehaviour, IInteractable
         switch (e.currentState)
         {
             case IGameState.gameState.SlowDown:
-                onTimeStop?.Invoke(true);
+                if (CanInteract())
+                    onTimeStop?.Invoke(true);
                 break;
             case IGameState.gameState.NormalTime:
             case IGameState.gameState.Tutorial:
@@ -79,7 +92,7 @@ public class EventInteractable : MonoBehaviour, IInteractable
 
     private void OnMouseOver()
     {
-        if (inSelect())
+        if (inSelect() && CanInteract())
         {
             print("mouseEnter");
             mouseEnter?.Invoke();
@@ -91,7 +104,15 @@ public class EventInteractable : MonoBehaviour, IInteractable
         mouseLeave?.Invoke();
     }
 
-    public bool CanInteract() => canInteract;
+    public bool CanInteract()
+    {
+        if (customCondition != null && customCondition.hasCustomCondition && customCondition.condition != null)
+        {
+            return interactableActive && customCondition.condition.Check();
+        }
+      return  interactableActive;
+    }
 
-    public void setCanInteract(bool set) => canInteract=set;
+    public void setInteractable(bool set) => interactableActive=set;
 }
+

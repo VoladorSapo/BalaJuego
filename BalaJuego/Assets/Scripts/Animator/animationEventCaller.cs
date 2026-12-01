@@ -125,6 +125,6 @@ public class animationEventCaller : MonoBehaviour
     }
     public void setInteractableCanInteract(int activate)
     {
-        GetComponentInChildren<IInteractable>().setCanInteract(activate == 0 ? false : true);
+        GetComponentInChildren<IInteractable>().setInteractable(activate == 0 ? false : true);
     }
 }

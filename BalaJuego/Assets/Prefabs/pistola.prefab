@@ -158,7 +158,10 @@ MonoBehaviour:
   onTimeStop:
     m_PersistentCalls:
       m_Calls: []
-  canInteract: 1
+  customCondition:
+    hasCustomCondition: 0
+    condition: {fileID: 0}
+  interactableActive: 1
   onlyInteractableOnce: 1
 --- !u!114 &5013603173532344431
 MonoBehaviour:

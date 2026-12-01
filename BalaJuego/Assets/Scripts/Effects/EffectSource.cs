@@ -98,7 +98,7 @@ public class EffectSource : MonoBehaviour, IEffectSource
     {
        // print("hit " + gameObject.name + " " + obj.name);
         //Animacion o algo
-        GetComponentInChildren<SpriteRenderer>().enabled = false;
+     //   GetComponentInChildren<SpriteRenderer>().enabled = false;
         if (obj.GetComponent<ACharacterLife>() != null)
         {
             
@@ -143,11 +143,11 @@ public class EffectSource : MonoBehaviour, IEffectSource
             canHit = false;
             if (destroyController != null)
             {
-                destroyController.Destroy(0.5f);
+                destroyController.Destroy(0.1f);
             }
             else
             {
-                Destroy(gameObject, 0.5f);
+                Destroy(gameObject, 0.1f);
             }
             if (anim)
             {

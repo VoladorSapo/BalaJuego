@@ -13,6 +13,7 @@ public class SizeHover : ABaseHover
     [SerializeField] float HoverSize;
     Vector3 ogSize;
     Vector3 hoveredSize;
+    
 
     private void Awake()
     {
@@ -21,7 +22,14 @@ public class SizeHover : ABaseHover
     }
     private void Start()
     {
-        ogSize = sprite.transform.localScale;
+        if (sprite.transform.parent != null)
+        {
+            ogSize = sprite.transform.parent.localScale;
+        }
+        else
+        {
+            ogSize = sprite.transform.localScale;
+        }
         hoveredSize = new Vector3(ogSize.x * HoverSize, ogSize.y * HoverSize, ogSize.z * HoverSize);
     }
     public override void setHover(bool set)
