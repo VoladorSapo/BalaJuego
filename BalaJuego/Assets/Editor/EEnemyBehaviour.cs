@@ -26,6 +26,7 @@ public class EEnemyBehaviour : Editor
 
     SerializedProperty DebugOn;
 
+    SerializedProperty reactDelay;
 
     private void OnEnable()
     {
@@ -41,6 +42,7 @@ public class EEnemyBehaviour : Editor
         FMarker = serializedObject.FindProperty("FMarker");
         ChangeMeleeCollider = serializedObject.FindProperty("ChangeMeleeCollider");
         DebugOn = serializedObject.FindProperty("<DebugOn>k__BackingField");
+        reactDelay = serializedObject.FindProperty("<reactToAgathaDelay>k__BackingField");
     }
     public override void OnInspectorGUI()
     {
@@ -50,6 +52,7 @@ public class EEnemyBehaviour : Editor
         GunEnemyBehaviour gunEnemyController = (GunEnemyBehaviour)target;
         EditorGUILayout.PropertyField(DebugOn);
         EditorGUILayout.PropertyField(anim);
+        EditorGUILayout.PropertyField(reactDelay);
         GUILayout.Label("Shoot Cadence Configuration", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(shootCadence);
         EditorGUILayout.PropertyField(shootCadenceRandomRange);

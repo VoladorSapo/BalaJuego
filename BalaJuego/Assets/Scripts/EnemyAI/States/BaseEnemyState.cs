@@ -6,16 +6,17 @@ public abstract class BaseEnemyState : IState
     protected AEnemyBehaviour enemy;
     protected string idCode;
     protected bool generatedCode = false;
+  protected string StateName = string.Empty;
     /// <summary>
     /// Data that can be sent every time the state is reached, run before OnEnter. Allows for the same state to be reused in different configurations, as the data is stored in the transition.
     /// For example, a state that only plays an animation and ends when it finishes could be used for multiple actions
     /// </summary>
     /// <param name="Data"></param>
-   
-        
+
+
     protected virtual string generateIdCode()
     {
-        return this.GetType().ToString();
+        return this.GetType().ToString()+StateName;
     }
     public virtual void SetUp(string Data = "")
     {
@@ -44,6 +45,11 @@ public abstract class BaseEnemyState : IState
     public virtual bool ShouldEnd()
     {
         return false;
+    }
+
+    public virtual void setName(string Name) {
+        this.StateName = Name;
+        idCode = generateIdCode();
     }
 
     /// <summary>

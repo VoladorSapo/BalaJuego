@@ -29,6 +29,9 @@ public abstract class AEnemyBehaviour : MonoBehaviour,IDetectable
     [field: SerializeField] public float shootCadence { get; private set; }
     [field: SerializeField] public float shootCadenceRandomRange { get; private set; }
 
+    [field: SerializeField] public float reactToAgathaDelay { get; private set; }
+
+
     [field: SerializeField] public float timeMagnitude { get; private set; }
 
     protected Vector3 initialPos;

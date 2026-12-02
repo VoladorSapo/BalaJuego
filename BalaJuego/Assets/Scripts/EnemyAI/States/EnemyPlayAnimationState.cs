@@ -20,10 +20,7 @@ public class EnemyPlayAnimationState: BaseEnemyState
         Debug.Log(animName);
         enemy.playAnimation(animName, () => animationEnded = true);
     }
-    public override void OnExit()
-    {
-        Debug.Log("end" + animName);
-    }
+
 
     public override bool hasPreExitAction()
     {
@@ -31,15 +28,34 @@ public class EnemyPlayAnimationState: BaseEnemyState
     }
     public override void preExit(Action action)
     {
-        Debug.Log("preExit");
         enemy.playAnimation(animName + "End", action);
     }
     protected override string generateIdCode()
     {
-        return this.GetType().ToString()+animName;
+        return this.GetType().ToString()+animName + StateName;
     }
     public override bool ShouldEnd()
     {
         return animationEnded;
+    }
+}
+public class EnemyWaitTimeState: BaseEnemyState
+{
+    float _timeLeft;
+    float _totalTime;
+    public override void OnEnter() {
+        _timeLeft = _totalTime;
+    }
+    public override void Update()
+    {
+        base.Update();
+        _timeLeft -= Time.deltaTime;
+    }
+    public override bool ShouldEnd()=>  _timeLeft <= 0;
+
+    public EnemyWaitTimeState(AEnemyBehaviour _enemy, float waitTime)
+    {
+        enemy = _enemy;
+        _totalTime = waitTime;
     }
 }
