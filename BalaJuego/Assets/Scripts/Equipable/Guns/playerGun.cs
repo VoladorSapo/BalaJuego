@@ -1,8 +1,10 @@
-﻿public class playerGun: BaseGun
+﻿using UnityEngine;
+
+public class playerGun: BaseGun
 {
     PlayerInteractor playerShoot;
+   //[SerializeField] private new Animator anim;
 
-    
     public override void endShootAnim()
     {
         base.endShootAnim();

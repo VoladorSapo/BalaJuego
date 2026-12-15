@@ -51,7 +51,7 @@ public class CharacterInteractor:MonoBehaviour, IDetectable
 
     }
 
-    public virtual void getEquipment(GameObject interactableObj)
+    public virtual void setEquipment(GameObject interactableObj)
     {
         print(interactableObj);
         IEquipable equipable = interactableObj.GetComponent<IEquipable>();
@@ -81,4 +81,9 @@ public class CharacterInteractor:MonoBehaviour, IDetectable
     }
 
     public virtual IGun getGun() => shoot;
+    public virtual IEquipable getEquipment() {
+        if (currentEquipment == null)
+            return null;
+        return currentEquipment.GetComponent<IEquipable>();
+    }
 }

@@ -25,6 +25,9 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
         anim = GetComponentInChildren<Animator>();
+        if(anim == null) {
+            anim = GetComponentInParent<Animator>();
+        }
         if (spriteRenderer != null)
         {
             defaultsortinglayer = spriteRenderer.sortingLayerName;
@@ -46,7 +49,7 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
         anim.Play("onGrab");
         musicManager.Instance.PlaySoundPitch("snd_pick", 0.2f);
         setAsEquipment(frontArmed ? character.frontequipmentParent : character.backequipmentParent);
-        character.getEquipment(gameObject);
+        character.setEquipment(gameObject);
         owner = character;
     }
 

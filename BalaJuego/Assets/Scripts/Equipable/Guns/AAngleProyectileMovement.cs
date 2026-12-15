@@ -14,7 +14,8 @@ public abstract class AAngleProyectileMovement: AProyectileMovement
 
     public override void ActivateProyectileMovement(CharacterInteractor shooter, Vector3 startPos, Vector3 objective)
     {
-        ActivateProyectileMovement(shooter, startPos, Vector2.Angle(startPos, objective));
+        Vector2 dir = objective - startPos;
+        ActivateProyectileMovement(shooter, startPos, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 180f);
     }
 
     public override void ActivateProyectileMovement(CharacterInteractor shooter, Vector3 startPos, Transform transform)

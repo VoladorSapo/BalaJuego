@@ -115,6 +115,9 @@ MonoBehaviour:
   hitType: 2
   collisionParticleParent: {fileID: 0}
   hitEnemyParticles: {fileID: 0}
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 63987
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 2112
@@ -276,7 +279,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -849304981, guid: 0664687eb2e865d43b72ebf586dd605b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bc2a0bb3030d98146a08caaca2dde42d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -321,6 +324,8 @@ GameObject:
   - component: {fileID: 5592714373710698219}
   - component: {fileID: 8733646786065645229}
   - component: {fileID: 1499912740795597831}
+  - component: {fileID: 636749192794782590}
+  - component: {fileID: 14247126873072108}
   m_Layer: 7
   m_Name: Interactable
   m_TagString: Untagged
@@ -407,10 +412,49 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  setOnRadiusEvent:
+      - m_Target: {fileID: 636749192794782590}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: resetColor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  interactableEvent:
     m_PersistentCalls:
-      m_Calls: []
-  mouseEnter:
+      m_Calls:
+      - m_Target: {fileID: 636749192794782590}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: resetColor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  notInteractableEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 636749192794782590}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: setColor
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  mouseEnterEvent:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1499912740795597831}
@@ -425,7 +469,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  mouseLeave:
+  mouseLeaveEvent:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1499912740795597831}
@@ -440,12 +484,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  onTimeStop:
+  onTimeStopEvent:
     m_PersistentCalls:
       m_Calls: []
   customCondition:
-    hasCustomCondition: 0
-    condition: {fileID: 0}
+    hasCustomCondition: 1
+    condition: {fileID: 14247126873072108}
   interactableActive: 1
   onlyInteractableOnce: 1
 --- !u!114 &1499912740795597831
@@ -463,3 +507,33 @@ MonoBehaviour:
   sprite: {fileID: 2233878733796832633}
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   HoverSize: 1.5
+--- !u!114 &636749192794782590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8676521921521116941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32e2c395d2ac36842afbd1ef72ca2de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorHover
+  sprite: {fileID: 2233878733796832633}
+  colors:
+  - {r: 0.5471698, g: 0.5471698, b: 0.5471698, a: 1}
+--- !u!114 &14247126873072108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8676521921521116941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8661b64218db7254c9632c6283a68ac0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHasFreeHandCondition
+  Opposite: 0
+  DefaultWhenUnvalid: 0
+  character: {fileID: 0}

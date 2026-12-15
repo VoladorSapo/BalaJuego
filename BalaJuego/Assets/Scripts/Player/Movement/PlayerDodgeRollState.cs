@@ -22,7 +22,7 @@ public class PlayerDodgeRollState : PlayerBaseState
         Debug.Log("START ROLL");
         player.anim.Play("roll");
         player.playerInteractor.setCanShoot(false);
-
+        player.CurrentRollRechargeTime = player._rollRechargeTime;
         dodgeRollDirection = player.MoveX == 0 ? -(int)player.transform.localScale.x : player.MoveX;
         objspeed = player.maxRollSpeed * dodgeRollDirection;
         rollPhase = 1;

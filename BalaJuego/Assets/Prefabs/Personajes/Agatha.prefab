@@ -2900,11 +2900,11 @@ MonoBehaviour:
   currentBullets: 0
   spawnPoint: {fileID: 4343821551712420905}
   character: {fileID: 8799275002827292154}
-  <anim>k__BackingField: {fileID: 3044306764865592801}
   shooting: 0
   bullet: {fileID: 213489049314182832, guid: ef47b3a005a3e7642b2c432bb8e768cd, type: 3}
   bulletCount: {fileID: 1993152138652490845}
   DestroyWhenOutOfBullets: 0
+  anim: {fileID: 3044306764865592801}
 --- !u!1 &1285673212739279301
 GameObject:
   m_ObjectHideFlags: 0
@@ -10156,6 +10156,7 @@ MonoBehaviour:
   <jumpCutProportion>k__BackingField: 0.5
   <maxRollSpeed>k__BackingField: 30
   <rollTime>k__BackingField: 0.4
+  <_rollRechargeTime>k__BackingField: 0.5
   <rollAccelerationEndTimeProportion>k__BackingField: 0.1
   <rollMaxSpeedEndTimeProportion>k__BackingField: 0.9
   <rollIFramesStartTimeProportion>k__BackingField: 0.2

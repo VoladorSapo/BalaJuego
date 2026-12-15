@@ -26,12 +26,12 @@ public class EffectSource : MonoBehaviour, IEffectSource
     [SerializeField] GameObject hitEnemyParticles;
     //  public bool inSelect;
 
-
+    LayerMask hitMask;
     [SerializeField] LayerMask obstacleLayer;
 
     [SerializeField] protected Animator anim;
     [SerializeField] private EffectEditor[] effects;
-
+    private float _radius;
     IProyectile proyectile;
 
     [Header("Debug")]
@@ -39,44 +39,76 @@ public class EffectSource : MonoBehaviour, IEffectSource
 
     DestroyRespawnController destroyController;
 
+    Rigidbody2D rigidbody;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!canHit)
-        {
+       // if (rigidbody == null || rigidbody.linearVelocity.magnitude <= 0) {
+            if (!canHit) {
+                return;
+            }
+
+            IHittable hittable = collision.gameObject.GetComponent<IHittable>();
+            if (hittable != null) {
+                if (hittable.getHit(this)) {
+                    hitSomething(collision.gameObject);
+
+                }
+            }
+            if ((obstacleLayer & (1 << collision.gameObject.layer)) != 0) {
+                if (collision.TryGetComponent<MaterialInfo>(out MaterialInfo materialInfo)) {
+                    if (materialInfo.material.bulletImpactParticles != null)
+                        Instantiate(materialInfo.material.bulletImpactParticles, collisionParticleParent);
+                }
+                hitSomething(collision.gameObject);
+            }
+        
+
+    }
+    //Se hace en el fixedupdate porque las colisiones de trigers se hacen siempre de forma discreta y las balas atravesaban a los enemigos
+    private void FixedUpdate() {
+        //if (rigidbody != null && rigidbody.linearVelocity.magnitude > 0) {
+        //    Vector2 vel = rigidbody.linearVelocity;
+        //    float distance = vel.magnitude * Time.fixedDeltaTime;
+
+        //    RaycastHit2D hit = Physics2D.CircleCast(
+        //        rigidbody.position, _radius, vel.normalized, distance, hitMask);
+        //    OnHit(hit.collider.gameObject);
+        //}
+    }
+    private void OnHit(GameObject o) {
+        print("HIT SOMETHING" + name);
+        if (!canHit) {
             return;
         }
-
-        IHittable hittable = collision.gameObject.GetComponent<IHittable>();
-        if (hittable != null)
-        {
-            if (hittable.getHit(this))
-            {
-                hitSomething(collision.gameObject);
+        IHittable hittable = o.GetComponent<IHittable>();
+        if (hittable != null) {
+            if (hittable.getHit(this)) {
+                hitSomething(o);
 
             }
         }
-        if ((obstacleLayer & (1 << collision.gameObject.layer)) != 0)
-        {
-            if (collision.TryGetComponent<MaterialInfo>(out MaterialInfo materialInfo))
-            {
+        if ((obstacleLayer & (1 << o.layer)) != 0) {
+            if (o.TryGetComponent<MaterialInfo>(out MaterialInfo materialInfo)) {
                 if (materialInfo.material.bulletImpactParticles != null)
                     Instantiate(materialInfo.material.bulletImpactParticles, collisionParticleParent);
             }
-            hitSomething(collision.gameObject);
+            hitSomething(o);
         }
-
     }
-
-
-
     private void Awake()
     {
+        hitMask = Physics2D.GetLayerCollisionMask(gameObject.layer);
+        Collider2D col = GetComponent<Collider2D>();
+        // use the smaller half-extent so the cast doesn't hit things the collider wouldn't
+        _radius = Mathf.Min(col.bounds.extents.x, col.bounds.extents.y);
         // setHover(false);
         proyectile = GetComponent<IProyectile>();
         if (proyectile != null)
         {
             proyectile.setActivateEvent(setInteractor);
         }
+        rigidbody = GetComponent<Rigidbody2D>();
         impulseSource = GetComponent<CinemachineImpulseSource>();
         destroyController = GetComponent<DestroyRespawnController>();
 

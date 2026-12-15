@@ -10,15 +10,15 @@ using UnityEngine.UI;
 /// Permite usar eventos de Unity para que las acciones de interactuar, hover y demás se establezcan en el editor.
 /// Evitando tener que crear una clase específica por objeto
 /// </summary>
-public class EventInteractable : MonoBehaviour, IInteractable
-{
+public class EventInteractable : MonoBehaviour, IInteractable {
     public UnityEvent<PlayerInteractor> interactEvent;
-    public UnityEvent<bool> setOnRadiusEvent;
-    public UnityEvent mouseEnter;
-    public UnityEvent mouseLeave;
-    public UnityEvent<bool> onTimeStop;
+    public UnityEvent interactableEvent;
+    public UnityEvent notInteractableEvent;
+    public UnityEvent mouseEnterEvent;
+    public UnityEvent mouseLeaveEvent;
+    public UnityEvent<bool> onTimeStopEvent;
     bool isSelect;
-   [SerializeField] CustomConditionWrapper customCondition;
+    [SerializeField] CustomConditionWrapper customCondition;
     [SerializeField] private bool interactableActive;
 
     [SerializeField] private bool onlyInteractableOnce = true;
@@ -29,55 +29,45 @@ public class EventInteractable : MonoBehaviour, IInteractable
 
     public bool inSelect() => isSelect;
 
-    public void interact(PlayerInteractor player)
-    {
-        if (onlyInteractableOnce)
-        {
+    public void interact(PlayerInteractor player) {
+        if (onlyInteractableOnce) {
             interactableActive = false;
-            mouseLeave?.Invoke();
+            mouseLeaveEvent?.Invoke();
         }
         interactEvent.Invoke(player);
     }
-    public void setOnRadius(bool set)
-    {
-        if(isSelect && !set)
-        {
-        //    print(gameObject.name);
-            mouseLeave?.Invoke();
-        }
+    public void setOnRadius(bool set) {
         isSelect = set;
-        setOnRadiusEvent.Invoke(set);
+        _checkInteractable();
     }
 
-    private void Start()
-    {
+    private void Start() {
         canInteractDefault = interactableActive;
         restart();
+        if (customCondition != null && customCondition.condition != null) {
+            customCondition.condition.subscribeConditionChange((bool valid) => { _checkInteractable(); });
+        }
         DestroyRespawnController respawnController = GetComponentInParent<DestroyRespawnController>();
-        if (respawnController != null)
-        { respawnController.subscribeToRespawnAction(restart);
+        if (respawnController != null) {
+            respawnController.subscribeToRespawnAction(restart);
         }
         ServiceLocator.Instance.Get<IGameState>().subscribeToStateChange(onStateChange);
     }
-    public void restart()
-    {
+    public void restart() {
         isSelect = false;
         interactableActive = canInteractDefault;
-      
-
+        _checkInteractable();
     }
 
-    private void onStateChange(object sender, stateData e)
-    {
-        switch (e.currentState)
-        {
+    private void onStateChange(object sender, stateData e) {
+        switch (e.currentState) {
             case IGameState.gameState.SlowDown:
                 if (CanInteract())
-                    onTimeStop?.Invoke(true);
+                    onTimeStopEvent?.Invoke(true);
                 break;
             case IGameState.gameState.NormalTime:
             case IGameState.gameState.Tutorial:
-                onTimeStop?.Invoke(false);
+                onTimeStopEvent?.Invoke(false);
                 break;
         }
     }
@@ -95,30 +85,33 @@ public class EventInteractable : MonoBehaviour, IInteractable
     //    print("mouseExit");
     //    mouseLeave?.Invoke();
     //}
-
-    public bool CanInteract()
-    {
-        if (customCondition != null && customCondition.hasCustomCondition && customCondition.condition != null)
-        {
+    void _checkInteractable() {
+        if (CanInteract() && isSelect) {
+            interactableEvent.Invoke();
+        } else {
+            notInteractableEvent.Invoke();
+            mouseLeaveEvent?.Invoke();
+        }
+    }
+    public bool CanInteract() {
+        if (customCondition != null && customCondition.hasCustomCondition && customCondition.condition != null) {
             return interactableActive && customCondition.condition.Check();
         }
-      return  interactableActive;
+        return interactableActive;
     }
 
-    public void setInteractable(bool set) => interactableActive=set;
+    public void setInteractable(bool set) {
+        interactableActive = set;
+        _checkInteractable();
+    }
 
-    public void mouseOver(bool isOver)
-    {
-        if (isOver)
-        {
-            if (inSelect() && CanInteract())
-            {
-                mouseEnter?.Invoke();
+    public void mouseOver(bool isOver) {
+        if (isOver) {
+            if (inSelect() && CanInteract()) {
+                mouseEnterEvent?.Invoke();
             }
-        }
-        else
-        {
-            mouseLeave?.Invoke();
+        } else {
+            mouseLeaveEvent?.Invoke();
         }
     }
 }

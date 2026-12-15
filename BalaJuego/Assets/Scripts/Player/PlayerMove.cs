@@ -34,6 +34,8 @@ public class PlayerMove : MonoBehaviour
     [field: SerializeField] public float maxRollSpeed { get; private set; }
 
     [field: SerializeField] public float rollTime { get; private set; }
+    [field:SerializeField] public float _rollRechargeTime { get; private set; }
+    public float CurrentRollRechargeTime { get; set; }
 
     [field: SerializeField, Range(0.00f, 1.00f)] public float rollAccelerationEndTimeProportion { get; private set; }
     [field: SerializeField, Range(0.00f, 1.00f)] public float rollMaxSpeedEndTimeProportion { get; private set; }
@@ -112,7 +114,7 @@ public class PlayerMove : MonoBehaviour
 
 
         FuncPredicate canJump = new FuncPredicate(() => coyoteTimeCurrent > 0 && jumpBufferTimeCurrent > 0);
-        FuncPredicate canRoll = new FuncPredicate(() => playerInput.RollDown);
+        FuncPredicate canRoll = new FuncPredicate(() => playerInput.RollDown && CurrentRollRechargeTime <= 0);
 
 
         FuncPredicate anyMove = new FuncPredicate(() => MoveX != 0);
@@ -199,6 +201,7 @@ public class PlayerMove : MonoBehaviour
             playerMoveStateMachine.Update();
             coyoteTimeCurrent -= Time.deltaTime * timeMagnitude;
             jumpBufferTimeCurrent -= Time.deltaTime * timeMagnitude;
+            CurrentRollRechargeTime -= Time.deltaTime * timeMagnitude;
         }
       
 
@@ -284,36 +287,20 @@ public class PlayerMove : MonoBehaviour
         float use = data.currentMagnitude == 1 ? 1 : trueMagnitude;
         timeMagnitude = use;
 
-        if (use == 1)
-        {
-            Vector2 vel = rb2d.linearVelocity / new Vector2(trueMagnitude, 1);
-            vel = new Vector2(Mathf.Clamp(vel.x, 0, 999), Mathf.Clamp(vel.y, 0, 999));
-            if (float.IsNaN(vel.x))
-            {
-                print("hola");
-                vel.x = 0;
-            }
-            rb2d.linearVelocity = vel;
-        }
-        else
-        {
-            rb2d.linearVelocity *= new Vector2(trueMagnitude, 1);
+        //if (use == 1) {
+        //    Vector2 vel = rb2d.linearVelocity / new Vector2(trueMagnitude, 1);
+        //    vel = new Vector2(Mathf.Clamp(vel.x, 0, 999), Mathf.Clamp(vel.y, 0, 999));
+        //    if (float.IsNaN(vel.x)) {
+        //        print("hola");
+        //        vel.x = 0;
+        //    }
+        //    rb2d.linearVelocity = vel;
+        //} else {
+        //    rb2d.linearVelocity *= new Vector2(trueMagnitude, 1);
 
-        }
-        //AnimatorExtensions.UpdateAnimatorSpeed(Animators, use);
+        //}
         anim.speed =  use;
-        //if (data.currentMagnitude != 1)
-        //{
-        //    normalGravity = mult = 1.5f;
-        //    fallGravity = mult = 2;
-        //    jumpForce = 5;
-        //}
-        //else
-        //{
-        //    normalGravity = mult = 4;
-        //    fallGravity = mult = 8;
-        //    jumpForce = 8;
-        //}
+       
     }
 
     public void setGoThroughEnemies(bool goThroughEnemies)

@@ -2,10 +2,9 @@
 using UnityEngine.Assertions;
 using TMPro;
 using UnityEngine.Rendering;
+using System;
 
-public class BaseGun : ABaseEquipable, IGun
-
-{
+public class BaseGun : ABaseEquipable, IGun {
 
     [SerializeField] protected int startBullets;
     [SerializeField] protected int currentBullets;
@@ -13,7 +12,6 @@ public class BaseGun : ABaseEquipable, IGun
 
     [SerializeField] public Transform spawnPoint;
     [SerializeField] protected GameObject character;
-    [field:SerializeField] public Animator anim { get; private set; }
 
     [SerializeField] protected bool shooting;
 
@@ -26,10 +24,13 @@ public class BaseGun : ABaseEquipable, IGun
     GunEnemyBehaviour gunEnemyController;
 
     [SerializeField] bool DestroyWhenOutOfBullets = false;
+
+    private Action<int> _gunShoot;
     protected virtual void Awake()
     {
         Assert.IsNotNull(bullet);
         Assert.IsNotNull(bullet.GetComponent< IEffectSource>());
+        _gunShoot = (int i) => { };
         rotate = GetComponent<gunRotate>();
         gunEnemyController = GetComponentInParent<GunEnemyBehaviour>();
         if (bulletCount != null)
@@ -168,5 +169,13 @@ public class BaseGun : ABaseEquipable, IGun
         {
             DestroyEquipment();
         }
+    }
+
+    public void subscribeToGunShoot(Action<int> action) {
+        _gunShoot += action;
+    }
+
+    public void unsubscribeToGunShoot(Action<int> action) {
+        _gunShoot -= action;
     }
 }

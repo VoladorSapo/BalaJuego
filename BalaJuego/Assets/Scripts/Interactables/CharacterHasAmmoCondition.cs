@@ -12,4 +12,7 @@ public class CharacterHasAmmoCondition : ACustomCondition
     {
         return character != null && character.getGun() != null;
     }
+   public virtual void Start() {
+        character.subscribeToPlayerGunChange((characterGunChangeData data) => conditionChangeDetected?.Invoke(Check()));
+    }
 }

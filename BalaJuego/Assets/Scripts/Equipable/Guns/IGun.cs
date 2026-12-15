@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,6 +21,8 @@ public interface IGun : IEquipable
     public void spawnBullet();
     public void endShootAnim();
 
+    public void subscribeToGunShoot(Action<int> action);
+    public void unsubscribeToGunShoot(Action<int> action);
 
 
 }

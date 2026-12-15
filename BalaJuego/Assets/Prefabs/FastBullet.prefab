@@ -56,6 +56,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: FastBullet
       objectReference: {fileID: 0}
+    - target: {fileID: 8039777573620418802, guid: 9edd249629eec8e4299c3c10923a784c, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8039777573620418802, guid: 9edd249629eec8e4299c3c10923a784c, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,7 +1,9 @@
 ﻿public class PlayerHasAmmoCondition : CharacterHasAmmoCondition
 {
-    private void Start()
-    {
+
+
+    public override void Start() {
         character = ServiceLocator.Instance.Get<ILevelController>().getPlayer().GetComponent<CharacterInteractor>();
+        base.Start();
     }
 }

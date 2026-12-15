@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 7655402751234013928}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.75, y: 0.25, z: 0}
+  m_LocalPosition: {x: -1.03, y: 0.11, z: 0}
   m_LocalScale: {x: 0.39, y: 0.39, z: 0.39}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -60,6 +60,8 @@ GameObject:
   - component: {fileID: 7017796970094217730}
   - component: {fileID: 644569328024168802}
   - component: {fileID: 5013603173532344431}
+  - component: {fileID: 9210170067512205441}
+  - component: {fileID: 5870842529714874202}
   m_Layer: 7
   m_Name: Interactable
   m_TagString: Untagged
@@ -134,8 +136,8 @@ MonoBehaviour:
   interactEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8108026381848045358}
-        m_TargetAssemblyTypeName: BaseGun, Assembly-CSharp
+      - m_Target: {fileID: 1329217071324831398}
+        m_TargetAssemblyTypeName: EquipableGun, Assembly-CSharp
         m_MethodName: Grab
         m_Mode: 0
         m_Arguments:
@@ -146,16 +148,79 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  setOnRadiusEvent:
+      - m_Target: {fileID: 5870842529714874202}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: resetColor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  interactableEvent:
     m_PersistentCalls:
-      m_Calls: []
-  mouseEnter:
+      m_Calls:
+      - m_Target: {fileID: 5870842529714874202}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: resetColor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  notInteractableEvent:
     m_PersistentCalls:
-      m_Calls: []
-  mouseLeave:
+      m_Calls:
+      - m_Target: {fileID: 5870842529714874202}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: setColor
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  mouseEnterEvent:
     m_PersistentCalls:
-      m_Calls: []
-  onTimeStop:
+      m_Calls:
+      - m_Target: {fileID: 5013603173532344431}
+        m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
+        m_MethodName: setHover
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  mouseLeaveEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5013603173532344431}
+        m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
+        m_MethodName: setHover
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onTimeStopEvent:
     m_PersistentCalls:
       m_Calls: []
   customCondition:
@@ -178,6 +243,36 @@ MonoBehaviour:
   sprite: {fileID: 7746555503233191627}
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   HoverSize: 1.5
+--- !u!114 &9210170067512205441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7944476416486132030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8661b64218db7254c9632c6283a68ac0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHasFreeHandCondition
+  Opposite: 0
+  DefaultWhenUnvalid: 0
+  character: {fileID: 0}
+--- !u!114 &5870842529714874202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7944476416486132030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32e2c395d2ac36842afbd1ef72ca2de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorHover
+  sprite: {fileID: 7746555503233191627}
+  colors:
+  - {r: 0.5018867, g: 0.5018867, b: 0.5018867, a: 1}
 --- !u!1 &8824179077550148770
 GameObject:
   m_ObjectHideFlags: 0
@@ -187,10 +282,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2513795703201984060}
-  - component: {fileID: 8108026381848045358}
+  - component: {fileID: 1329217071324831398}
   - component: {fileID: 6639252660807917918}
   - component: {fileID: 7746555503233191627}
   - component: {fileID: 2791783228094705162}
+  - component: {fileID: 1400956350717246396}
+  - component: {fileID: 6789614969582677272}
+  - component: {fileID: 2116319910268824690}
+  - component: {fileID: 8103534591308981373}
+  - component: {fileID: 3194338697708974235}
   m_Layer: 14
   m_Name: pistola
   m_TagString: Botella
@@ -215,7 +315,7 @@ Transform:
   - {fileID: 4555447123814428488}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8108026381848045358
+--- !u!114 &1329217071324831398
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -224,9 +324,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8824179077550148770}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b9be4d655177c94381ef067a71b2967, type: 3}
+  m_Script: {fileID: 11500000, guid: 9177ae7f1c15e6541949e42d6932f3dc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BaseGun
+  m_EditorClassIdentifier: Assembly-CSharp::EquipableGun
   area: {fileID: 0}
   initialPos: {x: 0, y: 0, z: 0}
   positionWhenEquipped: {x: 0, y: 0, z: 0}
@@ -338,3 +438,125 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyRespawnController
   respawn: 1
+--- !u!50 &1400956350717246396
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8824179077550148770}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &6789614969582677272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8824179077550148770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8869f4ba04ad6943b2d689698323e17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThrowOutEquipmentController
+  throwForce: 10
+  throwAngle: {x: 0, y: 1}
+--- !u!114 &2116319910268824690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8824179077550148770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c32438373944f1448cbcde554926e25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LinearProyectileMovement
+  z: -0.36
+  <speed>k__BackingField: 30
+  <moving>k__BackingField: 0
+--- !u!114 &8103534591308981373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8824179077550148770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 254ce1b13959f5c4baf434e5c9983c43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectSource
+  canHurtAll: 0
+  destroyOnHit: 1
+  canHitDefault: 0
+  owner: {fileID: 0}
+  hitType: 2
+  collisionParticleParent: {fileID: 0}
+  hitEnemyParticles: {fileID: 0}
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 2112
+  anim: {fileID: 0}
+  effects:
+  - type: 2
+    stat: 0
+    infinite: 0
+    duration: 5
+  canHit: 0
+--- !u!70 &3194338697708974235
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8824179077550148770}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.02698946, y: -0.023616916}
+  m_Size: {x: 2.2847946, y: 1.1444508}
+  m_Direction: 1

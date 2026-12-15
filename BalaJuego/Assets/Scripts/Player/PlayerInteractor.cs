@@ -226,9 +226,9 @@ public class PlayerInteractor : CharacterInteractor
         ServiceLocator.Instance.Get<ITimeManager>().changeTimeMagnitude(1);
 
     }
-    public override void getEquipment(GameObject interactableObj)
+    public override void setEquipment(GameObject interactableObj)
     {
-        base.getEquipment(interactableObj);
+        base.setEquipment(interactableObj);
         reloading = false;
         //anim.Play("armGrabObject", anim.GetLayerIndex("B_Arm_Actions"));
         //anim.GetComponent<AnimatorLayerManager>().PickLayer("Grab_Object");
