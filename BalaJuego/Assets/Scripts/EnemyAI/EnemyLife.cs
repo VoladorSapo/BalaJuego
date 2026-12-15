@@ -51,6 +51,8 @@ public class EnemyLife : ACharacterLife
     }
     public override void finishDeathAnim()
     {
+        base.finishDeathAnim();
+        print("enemyfinishdeathanim");
         if (melee)
         {
             PlayerMove player = ServiceLocator.Instance.Get<ILevelController>().getPlayer().GetComponent<PlayerMove>();

@@ -75,4 +75,9 @@ public class DestroyRespawnController : MonoBehaviour
         if (respawn)
             respawnAction -= action;
     }
+
+    public void setRespawn(bool respawn) {
+        this.respawn = respawn;
+    }
+
 }

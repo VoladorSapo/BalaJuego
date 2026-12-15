@@ -11,7 +11,7 @@ public class SizeHover : ABaseHover
     [SerializeField] private Color outlineColor = Color.white;
 
     [SerializeField] float HoverSize;
-    Vector3 ogSize;
+    Vector3 regularSize = Vector3.one;
     Vector3 hoveredSize;
     
 
@@ -24,23 +24,23 @@ public class SizeHover : ABaseHover
     {
         if (sprite.transform.parent != null)
         {
-            ogSize = sprite.transform.parent.localScale;
+            regularSize = sprite.transform.parent.localScale;
         }
         else
         {
-            ogSize = sprite.transform.localScale;
+            regularSize = sprite.transform.localScale;
         }
-        hoveredSize = new Vector3(ogSize.x * HoverSize, ogSize.y * HoverSize, ogSize.z * HoverSize);
+        hoveredSize = new Vector3(regularSize.x * HoverSize, regularSize.y * HoverSize, regularSize.z * HoverSize);
     }
     public override void setHover(bool set)
     {
         if (sprite.transform.parent != null)
         {
-            sprite.transform.parent.localScale = set ? hoveredSize : ogSize;
+            sprite.transform.parent.localScale = set ? hoveredSize : regularSize;
         }
         else
         {
-            sprite.transform.localScale = set ? hoveredSize : ogSize;
+            sprite.transform.localScale = set ? hoveredSize : regularSize;
         }
         SetOutline(set);
     }

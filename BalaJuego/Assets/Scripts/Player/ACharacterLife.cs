@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public abstract class ACharacterLife : MonoBehaviour, IHittable
 {
@@ -27,6 +28,8 @@ IGameState _gameStateManager;
    public CharacterHat characterHat { get; private set; }
 
     [field: SerializeField] public float durationOfCurrentStun { get; private set; }
+
+    [SerializeField] UnityEvent onDeathEvent;
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
     {
@@ -61,7 +64,10 @@ IGameState _gameStateManager;
     }
 
     public abstract void Die();
-    public virtual void finishDeathAnim() { }
+    public virtual void finishDeathAnim() {
+        print("invokeevent");
+        onDeathEvent.Invoke();
+    }
 
     protected virtual void Start()
     {

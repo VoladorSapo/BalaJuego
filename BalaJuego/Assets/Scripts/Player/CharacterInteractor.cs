@@ -69,6 +69,7 @@ public class CharacterInteractor:MonoBehaviour, IDetectable
         currentEquipment.transform.parent = null;
         currentEquipment = null;
         animatorLayerManager.ResetPickfromLayers();
+        gunRotate.frontArmOn = false;   
         changePlayerGun(shoot.getBullets()>0);
     }
 

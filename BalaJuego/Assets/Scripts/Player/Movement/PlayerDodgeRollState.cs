@@ -16,8 +16,7 @@ public class PlayerDodgeRollState : PlayerBaseState
     public PlayerDodgeRollState(PlayerMove player) : base(player)
     {
     }
-    public override void OnEnter()
-    {
+    public override void OnEnter() {
         base.OnEnter();
         Debug.Log("START ROLL");
         player.anim.Play("roll");
@@ -26,6 +25,8 @@ public class PlayerDodgeRollState : PlayerBaseState
         dodgeRollDirection = player.MoveX == 0 ? -(int)player.transform.localScale.x : player.MoveX;
         objspeed = player.maxRollSpeed * dodgeRollDirection;
         rollPhase = 1;
+        player.rollBufferTimeCurrent = 0;
+        player.dodgeRollOnAirAvailable = false;
         rb2d.gravityScale = player.fallGravity * player.timeMagnitude;
         timePassed = 0;
         Vector2 proportions = new Vector2(player.rollAccelerationEndTimeProportion, player.rollMaxSpeedEndTimeProportion);
@@ -35,7 +36,6 @@ public class PlayerDodgeRollState : PlayerBaseState
         dodgeRollIFramesTimes *= player.rollTime;
         useAcell = player.maxRollSpeed / phasesTimes[0];
         Debug.Log($"RollPhase {rollPhase} {timePassed} {phasesTimes[0]}");
-
     }
     public override void FixedUpdate()
     {

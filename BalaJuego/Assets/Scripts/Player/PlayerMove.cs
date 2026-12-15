@@ -26,8 +26,9 @@ public class PlayerMove : MonoBehaviour
     [field: SerializeField] public float normalGravity { get; private set; }
     [field: SerializeField] public float fallGravity { get; private set; }
     [field: SerializeField] public float jumpCutProportion { get; private set; }
+    [field: SerializeField] public float afterFallVelocityCutProportion { get; private set; } = 0.9f;
 
-    
+
 
     [Header("Roll")]
    // [field: SerializeField] public float rollAcceleration { get; private set; }
@@ -60,12 +61,17 @@ public class PlayerMove : MonoBehaviour
     [field: SerializeField] public float coyoteTime { get; private set; }
 
     [field: SerializeField] public float jumpBufferTime { get; private set; }
+    [field: SerializeField] public float rollBufferTime { get; private set; }
+
 
     [SerializeField] bool jumping, falling;
 
 
   public  float coyoteTimeCurrent { get; set; }
   public  float jumpBufferTimeCurrent { get; set; }
+    public float rollBufferTimeCurrent { get; set; }
+    public bool dodgeRollOnAirAvailable { get; set; }
+
     [field:SerializeField] public float maxFallVelocity { get;private set; }
     [SerializeField] GameObject Head;
     [SerializeField] GameObject gunOBJ;
@@ -114,7 +120,7 @@ public class PlayerMove : MonoBehaviour
 
 
         FuncPredicate canJump = new FuncPredicate(() => coyoteTimeCurrent > 0 && jumpBufferTimeCurrent > 0);
-        FuncPredicate canRoll = new FuncPredicate(() => playerInput.RollDown && CurrentRollRechargeTime <= 0);
+        FuncPredicate canRoll = new FuncPredicate(() => CurrentRollRechargeTime <= 0 && rollBufferTimeCurrent > 0 && dodgeRollOnAirAvailable);
 
 
         FuncPredicate anyMove = new FuncPredicate(() => MoveX != 0);
@@ -148,10 +154,11 @@ public class PlayerMove : MonoBehaviour
 
         playerMoveStateMachine.AddTransition(idle, fall, notOnGround);
         playerMoveStateMachine.AddTransition(walk, fall, notOnGround);
-        playerMoveStateMachine.AddTransition(fall, idle, onGround);
+        playerMoveStateMachine.AddTransition(fall, idle, onGround,true,"FromFall");
 
 
-        playerMoveStateMachine.SetState(idle);
+        playerMoveStateMachine.setDefaultState(idle);
+        playerMoveStateMachine.restart();
 
     }
     // Start is called before the first frame update
@@ -185,6 +192,7 @@ public class PlayerMove : MonoBehaviour
         rb2d.linearVelocity = new Vector2(rb2d.linearVelocity.x, 0);
         rb2d.gravityScale = 0;
         coyoteTimeCurrent = coyoteTime;
+        dodgeRollOnAirAvailable = true;
         //AnimatorExtensions.UpdateAnimatorBool(Animators, "isGround", true);
         anim.SetBool("isGround", true);
     }
@@ -197,10 +205,14 @@ public class PlayerMove : MonoBehaviour
             {
                 jumpBufferTimeCurrent = jumpBufferTime;
             }
+            if (playerInput.RollDown) {
+                rollBufferTimeCurrent = rollBufferTime; 
+            }
             hitGround = Physics2D.BoxCast(groundCast.transform.position, groundCast.size, 0, Vector2.down, groundCast.size.y / 4, groudLayers);
             playerMoveStateMachine.Update();
             coyoteTimeCurrent -= Time.deltaTime * timeMagnitude;
             jumpBufferTimeCurrent -= Time.deltaTime * timeMagnitude;
+            rollBufferTimeCurrent -= Time.deltaTime * timeMagnitude;
             CurrentRollRechargeTime -= Time.deltaTime * timeMagnitude;
         }
       
@@ -256,7 +268,10 @@ public class PlayerMove : MonoBehaviour
         GetComponentInChildren<IGun>().restart();
         playerInteractor.restart();
         playerLife.restart();
+        playerMoveStateMachine.restart();
+
         canMove = true;
+        rb2d.linearVelocity = Vector2.zero;
     }
     void changeState(object sender, stateData data)
     {

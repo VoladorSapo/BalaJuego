@@ -8,6 +8,7 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
 
     [SerializeField] Vector3 positionWhenEquipped;
     [SerializeField] Vector3 rotationWhenEquipped;
+    Vector3 regularScale;
 
     [SerializeField] RuntimeAnimatorController animatorForAgatha;
     [SerializeField] bool frontArmed;
@@ -24,6 +25,7 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
     protected virtual void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
+        regularScale = Vector3.one;
         anim = GetComponentInChildren<Animator>();
         if(anim == null) {
             anim = GetComponentInParent<Animator>();
@@ -50,6 +52,7 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
         musicManager.Instance.PlaySoundPitch("snd_pick", 0.2f);
         setAsEquipment(frontArmed ? character.frontequipmentParent : character.backequipmentParent);
         character.setEquipment(gameObject);
+        transform.localScale = regularScale;
         owner = character;
     }
 

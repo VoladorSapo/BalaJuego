@@ -76,26 +76,26 @@ public class EffectSource : MonoBehaviour, IEffectSource
         //    OnHit(hit.collider.gameObject);
         //}
     }
-    private void OnHit(GameObject o) {
-        print("HIT SOMETHING" + name);
-        if (!canHit) {
-            return;
-        }
-        IHittable hittable = o.GetComponent<IHittable>();
-        if (hittable != null) {
-            if (hittable.getHit(this)) {
-                hitSomething(o);
+    //private void OnHit(GameObject o) {
+    //    print("HIT SOMETHING" + name);
+    //    if (!canHit) {
+    //        return;
+    //    }
+    //    IHittable hittable = o.GetComponent<IHittable>();
+    //    if (hittable != null) {
+    //        if (hittable.getHit(this)) {
+    //            hitSomething(o);
 
-            }
-        }
-        if ((obstacleLayer & (1 << o.layer)) != 0) {
-            if (o.TryGetComponent<MaterialInfo>(out MaterialInfo materialInfo)) {
-                if (materialInfo.material.bulletImpactParticles != null)
-                    Instantiate(materialInfo.material.bulletImpactParticles, collisionParticleParent);
-            }
-            hitSomething(o);
-        }
-    }
+    //        }
+    //    }
+    //    if ((obstacleLayer & (1 << o.layer)) != 0) {
+    //        if (o.TryGetComponent<MaterialInfo>(out MaterialInfo materialInfo)) {
+    //            if (materialInfo.material.bulletImpactParticles != null)
+    //                Instantiate(materialInfo.material.bulletImpactParticles, collisionParticleParent);
+    //        }
+    //        hitSomething(o);
+    //    }
+    //}
     private void Awake()
     {
         hitMask = Physics2D.GetLayerCollisionMask(gameObject.layer);
@@ -259,6 +259,7 @@ public class EffectSource : MonoBehaviour, IEffectSource
         if (delay > 0)
         {
             StartCoroutine(ShakeDelay(force, delay));
+            return;
         }
         Debug.Log("SHAKE " + force);
         if (impulseSource != null)

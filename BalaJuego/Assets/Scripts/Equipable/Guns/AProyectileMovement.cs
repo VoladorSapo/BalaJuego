@@ -22,7 +22,7 @@ public abstract class AProyectileMovement :MonoBehaviour, IProyectile
     private void Awake()
     {
     }
-    private void Start()
+    protected virtual void Start()
     {
         anim = GetComponentInChildren<Animator>();
         ITimeManager time = ServiceLocator.Instance.Get<ITimeManager>();
@@ -68,8 +68,7 @@ public abstract class AProyectileMovement :MonoBehaviour, IProyectile
 
     public GameObject getObj() => gameObject;
 
-    public void hitSomething(GameObject obj)
-    {
+    public void hitSomething(GameObject obj) {
         DeactivateMovement();
     }
 
@@ -80,7 +79,7 @@ public abstract class AProyectileMovement :MonoBehaviour, IProyectile
     }
     protected abstract void Move();
 
-    public void DeactivateMovement()
+    public virtual void DeactivateMovement()
     {
         moving = false;
     }
