@@ -2904,7 +2904,6 @@ MonoBehaviour:
   bullet: {fileID: 213489049314182832, guid: ef47b3a005a3e7642b2c432bb8e768cd, type: 3}
   bulletCount: {fileID: 1993152138652490845}
   DestroyWhenOutOfBullets: 0
-  anim: {fileID: 3044306764865592801}
 --- !u!1 &1285673212739279301
 GameObject:
   m_ObjectHideFlags: 0
@@ -10143,23 +10142,24 @@ MonoBehaviour:
   rb2d: {fileID: 4773227239308888931}
   <playerInput>k__BackingField: {fileID: 22484205660860321}
   <playerLife>k__BackingField: {fileID: 3695692683640956151}
-  <playerInteractor>k__BackingField: {fileID: 0}
-  <maxSpeed>k__BackingField: 13
+  <playerInteractor>k__BackingField: {fileID: 2356750998145561350}
+  <maxSpeed>k__BackingField: 11
   <acceleration>k__BackingField: 60
   <groundDecceleration>k__BackingField: 80
   <turnDecceleration>k__BackingField: 60
   <airDecceleration>k__BackingField: 30
-  jumpForce: 13
-  jumpForceSlowDownMagnitude: 0.625
-  <normalGravity>k__BackingField: 8
-  <fallGravity>k__BackingField: 10
+  jumpForce: 11.41
+  jumpForceSlowDownMagnitude: 0.48
+  <normalGravity>k__BackingField: 6
+  <fallGravity>k__BackingField: 10.03
   <jumpCutProportion>k__BackingField: 0.5
+  <afterFallVelocityCutProportion>k__BackingField: 0.9
   <maxRollSpeed>k__BackingField: 30
-  <rollTime>k__BackingField: 0.4
+  <rollTime>k__BackingField: 0.2
   <_rollRechargeTime>k__BackingField: 0.5
-  <rollAccelerationEndTimeProportion>k__BackingField: 0.1
-  <rollMaxSpeedEndTimeProportion>k__BackingField: 0.9
-  <rollIFramesStartTimeProportion>k__BackingField: 0.2
+  <rollAccelerationEndTimeProportion>k__BackingField: 0.3
+  <rollMaxSpeedEndTimeProportion>k__BackingField: 0.95
+  <rollIFramesStartTimeProportion>k__BackingField: 0.1
   <rollIFramesDurationProportion>k__BackingField: 0.6
   DEBUG_endOnWalkSpeed: 1
   DEBUG_dodgewhenwalkspeedismax: 0
@@ -10171,6 +10171,7 @@ MonoBehaviour:
   jumpPressed: 0
   <coyoteTime>k__BackingField: 0.2
   <jumpBufferTime>k__BackingField: 0.3
+  <rollBufferTime>k__BackingField: 0.3
   jumping: 0
   falling: 0
   <maxFallVelocity>k__BackingField: 20
@@ -10203,6 +10204,9 @@ MonoBehaviour:
   CorpseBlockProjectile: 0
   invincibility: 0
   <durationOfCurrentStun>k__BackingField: 0
+  onDeathEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &22484205660860321
 MonoBehaviour:
   m_ObjectHideFlags: 0

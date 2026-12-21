@@ -115,12 +115,9 @@ MonoBehaviour:
   hitType: 2
   collisionParticleParent: {fileID: 0}
   hitEnemyParticles: {fileID: 0}
-  hitMask:
-    serializedVersion: 2
-    m_Bits: 63987
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 2112
+    m_Bits: 64
   anim: {fileID: 0}
   effects:
   - type: 2

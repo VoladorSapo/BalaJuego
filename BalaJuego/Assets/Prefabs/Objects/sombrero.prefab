@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 547215121620827286}
   - component: {fileID: 2151204349573890264}
   - component: {fileID: 1204081186200552761}
+  - component: {fileID: 2479969137010288788}
   m_Layer: 14
   m_Name: sombrero
   m_TagString: Botella
@@ -85,12 +86,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EffectSource
   canHurtAll: 1
   destroyOnHit: 1
-  collisionParticleParent: {fileID: 0}
   canHitDefault: 1
   owner: {fileID: 0}
   hitType: 3
-  hitParticle: {fileID: 0}
-  impactParticle: {fileID: 0}
+  collisionParticleParent: {fileID: 0}
+  hitEnemyParticles: {fileID: 0}
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -101,6 +101,19 @@ MonoBehaviour:
     infinite: 0
     duration: 5
   canHit: 0
+--- !u!114 &2479969137010288788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4286218701642786745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05180bb6980b1cb40bc43ad5aa7c33bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyRespawnController
+  respawn: 1
 --- !u!1 &6906054874725359983
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,13 +139,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6906054874725359983}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.7111063, w: 0.7030846}
-  m_LocalPosition: {x: -0.41, y: -0.29, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.11, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 547215121620827286}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90.65}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8234666476580530678
 SpriteRenderer:
   serializedVersion: 3
@@ -182,7 +195,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a46e62b8a3cefaa4eb70c34b840164a7, type: 3}
+  m_Sprite: {fileID: 1381935692, guid: 31a3335d010915d4797efca0c6020f00, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

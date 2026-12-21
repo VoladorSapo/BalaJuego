@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Knife
       objectReference: {fileID: 0}
+    - target: {fileID: 2233878733796832633, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1654340384, guid: 05b637af59905eb4d98af547aa07c599, type: 3}
     - target: {fileID: 2540831603545915990, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
       propertyPath: effects.Array.data[0].stat
       value: 1
@@ -63,6 +67,10 @@ PrefabInstance:
     - target: {fileID: 2540831603545915990, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
       propertyPath: effects.Array.data[0].type
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232454336980611751, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
