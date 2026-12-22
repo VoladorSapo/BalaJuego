@@ -11,6 +11,9 @@ public class EDestroyRespawnController : Editor
             if (GUILayout.Button("Update Respawn Position")) {
                 data.SetTransform();
             }
+            if (GUILayout.Button("Restart")) {
+                data.InvokeRespawn();
+            }
         }
     }
 }

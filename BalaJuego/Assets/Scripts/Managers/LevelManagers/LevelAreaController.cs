@@ -65,6 +65,10 @@ public class LevelAreaController : MonoBehaviour
     {
         ServiceLocator.Instance.Get<ILevelController>().subscribeToRestart(restart);
     }
+    private void OnDestroy() {
+        ServiceLocator.Instance.Get<ILevelController>().unSubscribeToRestart(restart);
+
+    }
 
     void restart()
     {

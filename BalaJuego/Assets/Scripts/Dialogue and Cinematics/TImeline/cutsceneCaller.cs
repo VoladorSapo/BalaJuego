@@ -79,7 +79,12 @@ public class cutsceneCaller : MonoBehaviour
         {
             case postCutsceneAction.Tutorial:
                 print("preparaTutorial");
-                _action = () => { _tutorial.startTutorial(); };
+                _action = () => {
+                    if (_tutorial != null && _tutorial.enabled)
+                        _tutorial.startTutorial();
+                    else
+                        ServiceLocator.Instance.Get<ILevelController>().reStart();
+                };
                 break;
             case postCutsceneAction.StartLevel:
                 _action = () => { ServiceLocator.Instance.Get<ILevelController>().reStart(); };

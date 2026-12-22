@@ -10316,7 +10316,7 @@ MonoBehaviour:
   stopBufferTime: 0.2
   bulletPick: {fileID: 5748250929452123459}
   shakeIntensity: 1.5
-  canShoot: 0
+  canShoot: 1
 --- !u!1001 &5389782337236870717
 PrefabInstance:
   m_ObjectHideFlags: 0

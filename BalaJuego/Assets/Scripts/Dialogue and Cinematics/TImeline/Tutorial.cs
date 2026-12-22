@@ -37,7 +37,7 @@ namespace tutorial
             machine = new StateMachine();
 
         }
-        public void endTutorial()
+        public virtual void endTutorial()
         {
             if (restart)
             {
@@ -179,7 +179,11 @@ namespace tutorial
         }
         public override void OnEnter()
         {
-            tutorial.grabDetector.reachableObjects[0].getObj().GetComponent<LinearProyectileMovement>().changeTimeMagnitude(this, new timeData(1,0));
+            //Debug.Log(tutorial.grabDetector.reachableObjects[0]);
+            //Debug.Log(tutorial.grabDetector.reachableObjects[0].getObj());
+            //Debug.Log(tutorial.grabDetector.reachableObjects[0].getObj().GetComponentInParent<LinearProyectileMovement>());
+
+            tutorial.grabDetector.reachableObjects[0].getObj().GetComponentInParent<LinearProyectileMovement>().changeTimeMagnitude(this, new timeData(1,0));
             switch (settingManager.Instance.getLanguage())
             {
                 case Language.Spanish:

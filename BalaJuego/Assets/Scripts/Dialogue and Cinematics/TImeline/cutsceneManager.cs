@@ -126,9 +126,10 @@ public class cutsceneManager : MonoBehaviour,IcutsceneManager{
         
         ServiceLocator.Instance.Get<IGameState>().setState(IGameState.gameState.Cinematic);
         currentData = data;
-        director.playableAsset = timeline;
+        if (timeline != null)
+            director.playableAsset = timeline;
         endCutsceneAction = endAction;
-        if (!settingManager.Instance.skipCutscenes || !currentData.canBeSkipped)
+        if (timeline != null && (!settingManager.Instance.skipCutscenes || !currentData.canBeSkipped))
         {
             isSkipingCutscene = false;
             director.time = 0;
@@ -143,7 +144,7 @@ public class cutsceneManager : MonoBehaviour,IcutsceneManager{
             isSkipingCutscene = true;
             //print("SALTANDO CINEMATICA");
             StateeFade = 2;
-            if (!currentData.isEndLevel)
+            if (!currentData.isEndLevel && timeline != null)
             {
             
                 director.RebuildGraph(); // the graph must be created before getting the playable graph
