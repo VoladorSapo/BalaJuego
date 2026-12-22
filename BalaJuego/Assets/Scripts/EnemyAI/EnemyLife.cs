@@ -102,13 +102,22 @@ public class EnemyLife : ACharacterLife
     //    }
     //    return -1;
     //}
-    public override void meleeDeath()
+    public override void Execute(GameObject executioner)
     {
-        base.meleeDeath();
+        base.Execute(executioner);
         GetComponent<AEnemyBehaviour>().setColor(false);
         behaviour.stateMachine.ForceSetState(new EnemyDeadState(behaviour));
         dead = true;
+        transform.localScale = new Vector3(getDirectionForMelee(transform.position,executioner.transform.position,transform.localScale.z),1,1);
         anim.Play("melee");
+    }
+    private float getDirectionForMelee(Vector3 enemy, Vector3 player,float defaultScale) {
+        print(enemy.x + " " + player.x);
+        if(enemy.x > player.x)
+            return 1;
+        if (enemy.x < player.x)
+            return -1;
+        return defaultScale;
     }
     public override void getStuned()
     {

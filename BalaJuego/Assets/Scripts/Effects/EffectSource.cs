@@ -116,6 +116,8 @@ public class EffectSource : MonoBehaviour, IEffectSource
     public virtual void restart()
     {
         canHit = canHitDefault;
+        GetComponent<Collider2D>().enabled = true;
+
     }
     protected virtual void Start()
     {
@@ -186,6 +188,7 @@ public class EffectSource : MonoBehaviour, IEffectSource
                 anim.Play("Crash");
             }
         }
+       
     }
 
 
@@ -272,6 +275,9 @@ public class EffectSource : MonoBehaviour, IEffectSource
         Shake(force, 0);
     }
 
+    public void applyEffectToSomeone(CharacterInteractor character) {
+        character.GetComponent<IHittable>().getHit(this);
+    }
 }
 public enum HittableType
 {

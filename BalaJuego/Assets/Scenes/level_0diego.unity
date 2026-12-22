@@ -1230,6 +1230,33 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 246704284570004590, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
   m_PrefabInstance: {fileID: 1670321243}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &427704313 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2479969137010288788, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
+  m_PrefabInstance: {fileID: 519943120}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05180bb6980b1cb40bc43ad5aa7c33bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyRespawnController
+--- !u!114 &427704314 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1204081186200552761, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
+  m_PrefabInstance: {fileID: 519943120}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 254ce1b13959f5c4baf434e5c9983c43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectSource
+--- !u!4 &427704316 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 547215121620827286, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
+  m_PrefabInstance: {fileID: 519943120}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &429644200
 GameObject:
   m_ObjectHideFlags: 0
@@ -1762,13 +1789,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1204081186200552761, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
+      propertyPath: canHitDefault
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2151204349573890264, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4286218701642786745, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
       propertyPath: m_Name
       value: sombrero (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 547215121620827286, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1517242882}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
 --- !u!1001 &548444986
@@ -71223,6 +71261,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1009977059 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 198402050431991, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+  m_PrefabInstance: {fileID: 1670321243}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1028348174
 GameObject:
   m_ObjectHideFlags: 0
@@ -71930,6 +71973,11 @@ MonoBehaviour:
 PolygonCollider2D:
   m_CorrespondingSourceObject: {fileID: 9117441870177033766, guid: e189bb2b9a9d8ce419ad5ba35cdd7ddc, type: 3}
   m_PrefabInstance: {fileID: 474298700}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &1328658453 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 8234666476580530678, guid: 0b19ea2e40280f54d996950534549bf8, type: 3}
+  m_PrefabInstance: {fileID: 519943120}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1336375519
 GameObject:
@@ -72728,6 +72776,227 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1517242881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1517242882}
+  - component: {fileID: 1517242887}
+  - component: {fileID: 1517242886}
+  - component: {fileID: 1517242885}
+  - component: {fileID: 1517242884}
+  m_Layer: 7
+  m_Name: Interactable
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1517242882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517242881}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.21918385, w: 0.97568357}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: -1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 427704316}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1517242884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517242881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32e2c395d2ac36842afbd1ef72ca2de4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ColorHover
+  sprite: {fileID: 1328658453}
+  colors:
+  - {r: 0.5471698, g: 0.5471698, b: 0.5471698, a: 1}
+--- !u!114 &1517242885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517242881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2641106f98f5ce548826dc3e63b4a8cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SizeHover
+  sprite: {fileID: 1328658453}
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  HoverSize: 1.5
+--- !u!114 &1517242886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517242881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88684c10d679c104ab0c837300b3f1fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventInteractable
+  interactEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 427704314}
+        m_TargetAssemblyTypeName: EffectSource, Assembly-CSharp
+        m_MethodName: applyEffectToSomeone
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1517242884}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: resetColor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 427704313}
+        m_TargetAssemblyTypeName: DestroyRespawnController, Assembly-CSharp
+        m_MethodName: Destroy
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  interactableEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1517242884}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: resetColor
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  notInteractableEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1517242884}
+        m_TargetAssemblyTypeName: ColorHover, Assembly-CSharp
+        m_MethodName: setColor
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  mouseEnterEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1517242885}
+        m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
+        m_MethodName: setHover
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  mouseLeaveEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1517242885}
+        m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
+        m_MethodName: setHover
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onTimeStopEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  customCondition:
+    hasCustomCondition: 0
+    condition: {fileID: 0}
+  interactableActive: 1
+  onlyInteractableOnce: 1
+--- !u!70 &1517242887
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1517242881}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1.83, y: 1.32}
+  m_Direction: 0
 --- !u!1001 &1526268825
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -73790,6 +74059,14 @@ PrefabInstance:
       propertyPath: <anim>k__BackingField
       value: 
       objectReference: {fileID: 486061946}
+    - target: {fileID: 2356750998145561350, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: <hidewhenMelee>k__BackingField.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2356750998145561350, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: '<hidewhenMelee>k__BackingField.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1009977059}
     - target: {fileID: 2825804036634818131, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
       propertyPath: fadeInTime
       value: 0.2

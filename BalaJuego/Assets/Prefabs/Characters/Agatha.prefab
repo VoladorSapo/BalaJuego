@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3713136738422386964}
   - component: {fileID: 71448871542127940}
   - component: {fileID: 6283518576153094715}
+  - component: {fileID: 1958505238372792050}
   m_Layer: 13
   m_Name: Hat
   m_TagString: Untagged
@@ -130,6 +131,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   frame: 0
+--- !u!114 &1958505238372792050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 198402050431991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e037f8b8a1b669b47bcc2871b2847469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentLives: 0
+  startingLives: 0
+  animator: {fileID: 71448871542127940}
+  hatOffParticles: {fileID: 4825316065694969471}
 --- !u!1 &96954170879293477
 GameObject:
   m_ObjectHideFlags: 0
@@ -10026,7 +10043,6 @@ GameObject:
   - component: {fileID: 4919584621338682050}
   - component: {fileID: 3695692683640956151}
   - component: {fileID: 22484205660860321}
-  - component: {fileID: 5529977873563579992}
   - component: {fileID: 860017070514386721}
   - component: {fileID: 2002825376669801273}
   - component: {fileID: 2356750998145561350}
@@ -10227,22 +10243,6 @@ MonoBehaviour:
   stopTimeAction: {fileID: 2378562508972699114, guid: 0c7f6ae5358743d468c962c0b59b3072, type: 3}
   moveAction: {fileID: -7718421468338470922, guid: 0c7f6ae5358743d468c962c0b59b3072, type: 3}
   rollAction: {fileID: 1237607093103861286, guid: 0c7f6ae5358743d468c962c0b59b3072, type: 3}
---- !u!114 &5529977873563579992
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8799275002827292154}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e037f8b8a1b669b47bcc2871b2847469, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentLives: 0
-  startingLives: 0
-  animator: {fileID: 71448871542127940}
-  hatOffParticles: {fileID: 4825316065694969471}
 --- !u!95 &860017070514386721
 Animator:
   serializedVersion: 7

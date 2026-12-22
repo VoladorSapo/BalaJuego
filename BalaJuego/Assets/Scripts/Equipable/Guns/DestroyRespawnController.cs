@@ -19,9 +19,7 @@ public class DestroyRespawnController : MonoBehaviour
     }
     private void Start()
     {
-        startPosition = transform.position;
-        startRotation = transform.eulerAngles;
-        startParent = transform.parent;
+        SetTransform();
 
         timer = ServiceLocator.Instance.Get<ITimeManager>();
         ServiceLocator.Instance.Get<ILevelController>().subscribeToRestart(InvokeRespawn);
@@ -34,6 +32,12 @@ public class DestroyRespawnController : MonoBehaviour
             respawnAction += () => Destroy(this.gameObject);
         }
 
+    }
+    public void SetTransform() {
+
+        startPosition = transform.position;
+        startRotation = transform.eulerAngles;
+        startParent = transform.parent;
     }
     public void InvokeRespawn()
     {

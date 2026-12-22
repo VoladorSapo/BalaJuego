@@ -6,6 +6,7 @@ using UnityEngine;
 public interface IEffectSource
 {
     public void hitSomething(GameObject obj);
+    public void applyEffectToSomeone(CharacterInteractor character);
 
 
     public ACharacterLife.Team getTeam();

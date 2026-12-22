@@ -6,7 +6,7 @@ using UnityEngine;
 [CustomEditor(typeof(EnemyLife))]
 public class EEnemyLife : Editor
 {
-    int stunTime = 1;
+    int stunTime = -1;
     public override void OnInspectorGUI()
     {
         base.OnInspectorGUI();

@@ -182,7 +182,7 @@ public class PlayerInteractor : CharacterInteractor
         }
         if (playerInput.MeleeDown)
         {
-            if (stunedDetector.reachableObjects.Count > 0 && GetComponent<PlayerMove>().onGround)
+            if (stunedDetector.reachableObjects.Count > 0 && GetComponent<PlayerMove>().onGround && GetComponent<PlayerMove>().playerMoveStateMachine.currentState().GetIdCode() != new PlayerExecuteState(null).GetIdCode())
             {
                 killMelee(stunedDetector.reachableObjects[0].getObj().GetComponent<ACharacterLife>());
             }
@@ -201,13 +201,14 @@ public class PlayerInteractor : CharacterInteractor
         executionCamera.SetActive(true);
         musicManager.Instance.PlaySoundPitch("snd_melee");
         enemyMelee = enemy.GetComponent<EnemyLife>();
+        enemyMelee.Execute(gameObject);
         GetComponent<PlayerMove>().playerMoveStateMachine.SetState(new PlayerExecuteState(null));
        
-        enemyMelee.meleeDeath();
     }
     public void endMeleeAnim()
     {
         GetComponent<PlayerMove>().playerMoveStateMachine.ForceEndState(new PlayerExecuteState(null));
+        enemyMelee = null;
         //foreach (GameObject item in hidewhenMelee)
         //{
         //    item.SetActive(true);
@@ -256,9 +257,9 @@ public class PlayerInteractor : CharacterInteractor
         //}
         currentEquipment.SetActive(true);
         IProyectile equipmentProyectile = currentEquipment.GetComponent<IProyectile>();
-        loseEquipment();
         equipmentProyectile.ActivateProyectileMovement(GetComponent<CharacterInteractor>(), GetComponentInChildren<BaseGun>().spawnPoint.position, GetComponentInChildren<gunRotate>().getRotation().z);
-       // if (anim.HasState("gunIdle")) anim.Play("gunIdle");
+        loseEquipment();
+        // if (anim.HasState("gunIdle")) anim.Play("gunIdle");
 
     }
     void changeState(object sender, stateData data)

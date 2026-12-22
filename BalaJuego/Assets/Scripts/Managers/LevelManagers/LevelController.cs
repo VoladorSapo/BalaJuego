@@ -34,10 +34,10 @@ public class LevelController : MonoBehaviour, ILevelController
             areas = new List<LevelAreaController>();
             areas.AddRange(levelAreaParent.GetComponentsInChildren<LevelAreaController>());
 
-            PlayerMove move = FindObjectOfType<PlayerMove>();
+            PlayerMove move = FindAnyObjectByType<PlayerMove>();
             if (move)
             {
-                player = GameObject.FindObjectOfType<PlayerMove>().gameObject;
+                player = FindAnyObjectByType<PlayerMove>().gameObject;
             }
         }
     }
@@ -156,5 +156,8 @@ public class LevelController : MonoBehaviour, ILevelController
         cutsceneEnd.PlayCutscene();
     }
 
-    public GameObject getPlayer() => player;
+    public GameObject getPlayer() {
+        player ??= FindAnyObjectByType<PlayerMove>().gameObject;
+        return player;
+    }
 }

@@ -6,6 +6,7 @@ public abstract class AAngleProyectileMovement: AProyectileMovement
    protected float angle;
     public override void ActivateProyectileMovement(CharacterInteractor shooter, Vector3 startPos, float angle)
     {
+        print(angle);
         ActivateProyectile(shooter, startPos);
         angle *= shooter.transform.localScale.x;
         this.angle = angle;
