@@ -187,11 +187,11 @@ namespace tutorial
             switch (settingManager.Instance.getLanguage())
             {
                 case Language.Spanish:
-                    tutorial.TutorialText.text = "Cuando el tiempo está realentizado puedes hacer click en las BALAS de los enemigos para AGARRARLAS y así conseguir munición";
+                    tutorial.TutorialText.text = "Cuando el tiempo está realentizado puedes hacer click en las BALAS que tengas cerca para AGARRARLAS y así conseguir munición";
 
                     break;
                 case Language.English:
-                    tutorial.TutorialText.text = "When time is slowed you can click on ENEMIES' BULLETS to GRAB THEM and gain ammo.";
+                    tutorial.TutorialText.text = "When time is slowed you can click on CLOSE BULLETS to GRAB THEM and gain ammo.";
 
                     break;
                 case Language.Catalan:
@@ -248,7 +248,7 @@ namespace tutorial
             switch (settingManager.Instance.getLanguage())
             {
                 case Language.Spanish:
-                    tutorial.TutorialText.text = "Los enemigos tienen BALAS LIMITADAS. Gestiona el tiempo y la munición o tendrás que REINICIAR EL NIVEL dandole a ESC";
+                    tutorial.TutorialText.text = "Los enemigos tienen BALAS LIMITADAS. Gestiona el tiempo y la munición y utiliza los objetos y armas para derrotarlos";
 
                     break;
                 case Language.English:

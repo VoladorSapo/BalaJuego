@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1331981936631921615, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_SpriteLibraryAsset
+      value: 
+      objectReference: {fileID: 7108339969198208228, guid: 6fec86d0b91468349a042cdeebd7e019, type: 3}
     - target: {fileID: 2051294939465296080, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
       propertyPath: m_Name
       value: Knife
@@ -67,6 +71,14 @@ PrefabInstance:
     - target: {fileID: 2540831603545915990, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
       propertyPath: effects.Array.data[0].type
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431359144292523108, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_labelHash
+      value: 0.000000026716059
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431359144292523108, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_CategoryHash
+      value: 0.009161512
       objectReference: {fileID: 0}
     - target: {fileID: 8232454336980611751, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
       propertyPath: m_LocalPosition.x

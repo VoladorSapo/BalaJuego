@@ -579,6 +579,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: botella (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4431359144292523108, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_labelHash
+      value: 0.000000026716059
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431359144292523108, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_CategoryHash
+      value: 0.009161512
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1041,6 +1049,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0b15bc515a0e064980a62272dc419a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &226977088 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1454784845493894136, guid: 7ca155c378b9f1048931f600c60c2dce, type: 3}
+  m_PrefabInstance: {fileID: 1103778063630142057}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &232349589
@@ -1975,11 +1994,11 @@ PrefabInstance:
       objectReference: {fileID: 1309361861}
     - target: {fileID: 3215244382284835795, guid: c0fe149341a64e74fb96eb68567a9bcf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -248.93964
+      value: -248.79964
       objectReference: {fileID: 0}
     - target: {fileID: 3215244382284835795, guid: c0fe149341a64e74fb96eb68567a9bcf, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 48.66
+      value: 48.969997
       objectReference: {fileID: 0}
     - target: {fileID: 3215244382284835795, guid: c0fe149341a64e74fb96eb68567a9bcf, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3365,6 +3384,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6823476005599676210, guid: b21536968ab6bf1429676e664813fe41, type: 3}
+      propertyPath: m_labelHash
+      value: 0.000000026716059
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823476005599676210, guid: b21536968ab6bf1429676e664813fe41, type: 3}
+      propertyPath: m_CategoryHash
+      value: 0.009161512
+      objectReference: {fileID: 0}
     - target: {fileID: 7216858727782648027, guid: b21536968ab6bf1429676e664813fe41, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.874945
@@ -3405,6 +3432,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8993361011508899375, guid: b21536968ab6bf1429676e664813fe41, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -849304981, guid: 0664687eb2e865d43b72ebf586dd605b, type: 3}
     - target: {fileID: 9203434655069844358, guid: b21536968ab6bf1429676e664813fe41, type: 3}
       propertyPath: m_Name
       value: Knife
@@ -3414,17 +3445,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b21536968ab6bf1429676e664813fe41, type: 3}
---- !u!114 &815022176 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 713394633811646304, guid: 7ca155c378b9f1048931f600c60c2dce, type: 3}
-  m_PrefabInstance: {fileID: 1103778063630142057}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &821782789
 GameObject:
   m_ObjectHideFlags: 0
@@ -4112,7 +4132,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!223 &955489270
 Canvas:
   m_ObjectHideFlags: 0
@@ -72057,7 +72077,7 @@ MonoBehaviour:
   TutorialText: {fileID: 860024111}
   enemy: {fileID: 1233573325}
   player: {fileID: 1670321245}
-  light2d: {fileID: 815022176}
+  light2d: {fileID: 226977088}
   darkLight: 0.6
   grabDetector: {fileID: 913562889}
   bul: {fileID: 0}
@@ -72095,7 +72115,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc7114e4f1875e048b8f417629e69fc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::cutsceneCaller
-  actionType: 0
+  actionType: 1
   _tutorial: {fileID: 1138825137}
   nextScene: 
   timeline: {fileID: 0}
@@ -74714,6 +74734,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: botella
       objectReference: {fileID: 0}
+    - target: {fileID: 4431359144292523108, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_labelHash
+      value: 0.000000026716059
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431359144292523108, guid: 2de4154776622534d9b878e10d787f3b, type: 3}
+      propertyPath: m_CategoryHash
+      value: 0.009161512
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -74769,11 +74797,11 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 3c9d23005b8658a4e8b1c098a5ac1439, type: 2}
     - target: {fileID: 3052987210979176980, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -248.91
+      value: -248.77
       objectReference: {fileID: 0}
     - target: {fileID: 3052987210979176980, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 47.61
+      value: 47.92
       objectReference: {fileID: 0}
     - target: {fileID: 3052987210979176980, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -75391,7 +75419,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4959187758593255860, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: onDeathEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4959187758593255860, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: onDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -75400,7 +75428,7 @@ PrefabInstance:
     - target: {fileID: 4959187758593255860, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: onDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1880428116}
+      objectReference: {fileID: 0}
     - target: {fileID: 4959187758593255860, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: onDeathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -75476,35 +75504,14 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6334990230608845096, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1880428116}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
---- !u!1 &1880428115 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6334990230608845096, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
-  m_PrefabInstance: {fileID: 1880428114}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1880428116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1880428115}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 81ba1fea4499e2140a8aeddaf845936d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EquipmentSpawner
-  equipment: {fileID: 1329217071324831398, guid: 90f8fb3bc54e0bd4092c94b7bdb94275, type: 3}
 --- !u!114 &1880428121 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4395345927782291892, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
   m_PrefabInstance: {fileID: 1880428114}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1880428115}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a0b15bc515a0e064980a62272dc419a5, type: 3}
@@ -76099,6 +76106,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6823476005599676210, guid: b21536968ab6bf1429676e664813fe41, type: 3}
+      propertyPath: m_labelHash
+      value: 0.000000026716059
+      objectReference: {fileID: 0}
+    - target: {fileID: 6823476005599676210, guid: b21536968ab6bf1429676e664813fe41, type: 3}
+      propertyPath: m_CategoryHash
+      value: 0.009161512
+      objectReference: {fileID: 0}
     - target: {fileID: 7216858727782648027, guid: b21536968ab6bf1429676e664813fe41, type: 3}
       propertyPath: m_LocalScale.x
       value: -1
@@ -76143,6 +76158,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 25.322
       objectReference: {fileID: 0}
+    - target: {fileID: 8993361011508899375, guid: b21536968ab6bf1429676e664813fe41, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -849304981, guid: 0664687eb2e865d43b72ebf586dd605b, type: 3}
     - target: {fileID: 9203434655069844358, guid: b21536968ab6bf1429676e664813fe41, type: 3}
       propertyPath: m_Name
       value: Knife (1)
@@ -76266,11 +76285,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6419056031009918763, guid: 7ca155c378b9f1048931f600c60c2dce, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -248.93964
+      value: -248.79964
       objectReference: {fileID: 0}
     - target: {fileID: 6419056031009918763, guid: 7ca155c378b9f1048931f600c60c2dce, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 48.66
+      value: 48.969997
       objectReference: {fileID: 0}
     - target: {fileID: 6419056031009918763, guid: 7ca155c378b9f1048931f600c60c2dce, type: 3}
       propertyPath: m_LocalPosition.z

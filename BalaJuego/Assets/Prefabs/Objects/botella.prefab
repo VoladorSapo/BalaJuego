@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 487804098232822409}
   - component: {fileID: 738676500145301190}
   - component: {fileID: 4013417889970818201}
+  - component: {fileID: 2490542522251432594}
   m_Layer: 14
   m_Name: botella
   m_TagString: Botella
@@ -194,6 +195,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThrowOutEquipmentController
   throwForce: 10
   throwAngle: {x: 0, y: 1}
+--- !u!114 &2490542522251432594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2051294939465296080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b7cca82b7e63c438f6fc3d96f0c49c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VerticalSineAnimation
+  spriteTransform: {fileID: 8232454336980611751}
+  upwardAmplitude: 0.2
+  downwardAmplitude: 0.05
+  frequency: 2
+  animated: 1
 --- !u!1 &6389520299271862978
 GameObject:
   m_ObjectHideFlags: 0
@@ -205,6 +223,8 @@ GameObject:
   - component: {fileID: 8232454336980611751}
   - component: {fileID: 2233878733796832633}
   - component: {fileID: 507862949225182331}
+  - component: {fileID: 4431359144292523108}
+  - component: {fileID: 1331981936631921615}
   m_Layer: 14
   m_Name: sprite
   m_TagString: Untagged
@@ -276,7 +296,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bc2a0bb3030d98146a08caaca2dde42d, type: 3}
+  m_Sprite: {fileID: -849304981, guid: 0664687eb2e865d43b72ebf586dd605b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -309,6 +329,36 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4431359144292523108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6389520299271862978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
+  m_CategoryHash: 0
+  m_labelHash: 0
+  m_SpriteKey: 0
+  m_SpriteHash: 152333711
+--- !u!114 &1331981936631921615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6389520299271862978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c29cff538c195c249b69c6f2236de67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrary
+  m_Library: []
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: ea6f76db83cd8c54a98d3d07fb83359c, type: 3}
 --- !u!1 &8676521921521116941
 GameObject:
   m_ObjectHideFlags: 0
@@ -421,6 +471,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2490542522251432594}
+        m_TargetAssemblyTypeName: VerticalSineAnimation, Assembly-CSharp
+        m_MethodName: Stop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   interactableEvent:
     m_PersistentCalls:
       m_Calls:
@@ -466,6 +528,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 2490542522251432594}
+        m_TargetAssemblyTypeName: VerticalSineAnimation, Assembly-CSharp
+        m_MethodName: Stop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   mouseLeaveEvent:
     m_PersistentCalls:
       m_Calls:
@@ -473,6 +547,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
         m_MethodName: setHover
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2490542522251432594}
+        m_TargetAssemblyTypeName: VerticalSineAnimation, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -518,7 +604,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ColorHover
   sprite: {fileID: 2233878733796832633}
   colors:
-  - {r: 0.5471698, g: 0.5471698, b: 0.5471698, a: 1}
+  - {r: 0.7372549, g: 0.7372549, b: 0.7372549, a: 1}
 --- !u!114 &14247126873072108
 MonoBehaviour:
   m_ObjectHideFlags: 0

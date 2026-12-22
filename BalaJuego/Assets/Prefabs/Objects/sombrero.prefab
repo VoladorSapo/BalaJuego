@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2151204349573890264}
   - component: {fileID: 1204081186200552761}
   - component: {fileID: 2479969137010288788}
+  - component: {fileID: 497720860645223745}
   m_Layer: 14
   m_Name: sombrero
   m_TagString: Botella
@@ -114,6 +115,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyRespawnController
   respawn: 1
+--- !u!114 &497720860645223745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4286218701642786745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b7cca82b7e63c438f6fc3d96f0c49c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VerticalSineAnimation
+  spriteTransform: {fileID: 5800607765308439295}
+  upwardAmplitude: 0.2
+  downwardAmplitude: 0.05
+  frequency: 2
+  animated: 1
 --- !u!1 &6906054874725359983
 GameObject:
   m_ObjectHideFlags: 0
