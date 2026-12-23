@@ -645,7 +645,6 @@ GameObject:
   - component: {fileID: 543220437}
   - component: {fileID: 543220440}
   - component: {fileID: 543220439}
-  - component: {fileID: 543220438}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -667,28 +666,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2079196288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 5.4122586, y: -53.8684}
-  m_SizeDelta: {x: 353.80432, y: 681.1803}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 5.412262, y: -53.86841}
+  m_SizeDelta: {x: 601.8043, y: 48.2}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &543220438
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 543220436}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1f743894296021478172ab69d3a3a6a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Texts:
-  - JUGAR
-  - PLAY
-  - JUGAR
-  text: {fileID: 0}
 --- !u!114 &543220439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1480,7 +1462,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -23.03, y: -89.3}
+  m_AnchoredPosition: {x: -23.03, y: -89.29999}
   m_SizeDelta: {x: 247, y: 86}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &2079196290
