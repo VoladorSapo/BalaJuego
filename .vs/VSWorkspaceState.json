@@ -4,7 +4,10 @@
     "\\BalaJuego",
     "\\BalaJuego\\Assets",
     "\\BalaJuego\\Assets\\Scripts",
+    "\\BalaJuego\\Assets\\Scripts\\Equipable",
+    "\\BalaJuego\\Assets\\Scripts\\Interactables",
     "\\BalaJuego\\Assets\\Scripts\\Player"
   ],
+  "SelectedNode": "\\BalaJuego\\Assets\\Scripts\\Interactables\\Hover",
   "PreviewInSolutionExplorer": false
 }

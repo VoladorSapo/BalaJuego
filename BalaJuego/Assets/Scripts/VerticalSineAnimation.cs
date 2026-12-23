@@ -7,7 +7,8 @@ public class VerticalSineAnimation : MonoBehaviour
     [SerializeField] private float upwardAmplitude = .2f;
     [SerializeField] private float downwardAmplitude = .05f;
     [SerializeField] private float frequency = 2f;
-    public bool animated = true;
+    bool animated = true;
+    bool terminated = false;
     private Vector3 initialPos;
 
     void Start()
@@ -16,7 +17,7 @@ public class VerticalSineAnimation : MonoBehaviour
     }
     void Update()
     {
-        if (animated) AnimateSine();
+        if (animated && !terminated) AnimateSine();
     }
 
     void AnimateSine()
@@ -39,4 +40,19 @@ public class VerticalSineAnimation : MonoBehaviour
     {
         animated = false;
     }
+
+    public void Terminate()
+    {
+        animated = false;
+        terminated = true;
+        spriteTransform.localPosition = initialPos;
+    }
+
+    public void Restart()
+    {
+        animated = true;
+        terminated = false;
+        spriteTransform.localPosition = initialPos;
+    }
+
 }

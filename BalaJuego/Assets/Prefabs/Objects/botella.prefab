@@ -208,10 +208,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VerticalSineAnimation
   spriteTransform: {fileID: 8232454336980611751}
-  upwardAmplitude: 0.2
-  downwardAmplitude: 0.05
+  upwardAmplitude: 0.5
+  downwardAmplitude: -0.3
   frequency: 2
-  animated: 1
 --- !u!1 &6389520299271862978
 GameObject:
   m_ObjectHideFlags: 0
@@ -341,8 +340,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteResolver
-  m_CategoryHash: 0
-  m_labelHash: 0
+  m_CategoryHash: 0.009161512
+  m_labelHash: 0.000000026716059
   m_SpriteKey: 0
   m_SpriteHash: 152333711
 --- !u!114 &1331981936631921615
@@ -473,7 +472,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 2490542522251432594}
         m_TargetAssemblyTypeName: VerticalSineAnimation, Assembly-CSharp
-        m_MethodName: Stop
+        m_MethodName: Terminate
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
