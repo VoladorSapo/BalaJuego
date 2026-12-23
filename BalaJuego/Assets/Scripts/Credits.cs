@@ -9,10 +9,11 @@ public class Credits : MonoBehaviour
 {
     [SerializeField] TMP_Text text;
     // Start is called before the first frame update
-    void Start()
-    {
-        TimePoints time = ServiceLocator.Instance.Get<ITimer>().getSeconds();
-        text.text = getlanguage(settingManager.Instance.getLanguage()) + ": " + string.Format("{0:00}:{1:00}:{2:00}", time.hours, time.minutes, time.seconds);
+    void Start() {
+        if (text != null) { TimePoints time = ServiceLocator.Instance.Get<ITimer>().getSeconds();
+            print(settingManager.Instance.getLanguage());
+            text.text = getlanguage(settingManager.Instance.getLanguage()) + ": " + string.Format("{0:00}:{1:00}:{2:00}", time.hours, time.minutes, time.seconds);
+        }
     }
     string getlanguage(Language language)
     {
@@ -42,5 +43,8 @@ public class Credits : MonoBehaviour
     public void goToMenu()
     {
         SceneManager.LoadScene("MainMenu");
+    }
+    public void goToScene(string scene) {
+        FindAnyObjectByType<ditherTransition>().goIn(scene);
     }
 }

@@ -19,7 +19,7 @@ EditorBuildSettings:
     guid: fe2a06cf56ba6164e86ef2c577190354
   - enabled: 1
     path: Assets/Scenes/nivel2.unity
-    guid: 4030b236974204542a0b3904d3b1fb7f
+    guid: ffc895c244d06114881321d65f077d84
   - enabled: 1
     path: Assets/Scenes/iglesia.unity
     guid: 560f98de1b45fd24aabef56fec611a7d
@@ -30,7 +30,16 @@ EditorBuildSettings:
     path: Assets/Scenes/creditos.unity
     guid: d2c992b0a060edc47848bd50271111a1
   - enabled: 1
+    path: Assets/Scenes/creditos_prototipo.unity
+    guid: 293893f5d551dcb4db767823886e5551
+  - enabled: 1
+    path: Assets/Scenes/MenuPrototipo.unity
+    guid: 80ecdbab51e5ae8449dcb0e9da2c42c1
+  - enabled: 1
+    path: Assets/Scenes/level_0.unity
+    guid: b28302099a77a7d45b9eb26cfa3b8577
+  - enabled: 0
     path: Assets/Scenes/level_0diego.unity
-    guid: 97e600bca7b754440a2e2e9dfe18a635
+    guid: b166c2904a0ea464e84e301b3b65152f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 0c7f6ae5358743d468c962c0b59b3072, type: 3}

@@ -1623,12 +1623,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
-    m_Value: 0
+    Enabled: 1
+    m_Value: 10
   OutputChannel: 1
   StandbyUpdate: 0
-  m_StreamingVersion: 20170927
-  m_LegacyPriority: 10
+  m_StreamingVersion: 20241001
+  m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 1103279981}
     LookAtTarget: {fileID: 0}
@@ -2511,11 +2511,11 @@ PrefabInstance:
     - target: {fileID: 6881375337662618341, guid: b4cb6b5f8fd42e84a84e832c2b1b5cd8, type: 3}
       propertyPath: m_SceneBindings.Array.data[26].value
       value: 
-      objectReference: {fileID: 2123736675}
+      objectReference: {fileID: 0}
     - target: {fileID: 6881375337662618341, guid: b4cb6b5f8fd42e84a84e832c2b1b5cd8, type: 3}
       propertyPath: m_SceneBindings.Array.data[27].value
       value: 
-      objectReference: {fileID: 2123736675}
+      objectReference: {fileID: 0}
     - target: {fileID: 6881375337662618341, guid: b4cb6b5f8fd42e84a84e832c2b1b5cd8, type: 3}
       propertyPath: m_SceneBindings.Array.data[28].value
       value: 
@@ -16187,6 +16187,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -180
       objectReference: {fileID: 0}
+    - target: {fileID: 4971850414977120133, guid: bf76d8bfd22c113418b3acd45ad7f20d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 5.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 4971850414977120133, guid: bf76d8bfd22c113418b3acd45ad7f20d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -1.52
+      objectReference: {fileID: 0}
     - target: {fileID: 5305223134315310630, guid: bf76d8bfd22c113418b3acd45ad7f20d, type: 3}
       propertyPath: m_fontColor.b
       value: 1
@@ -18723,7 +18731,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 0
-  m_StreamingVersion: 20170927
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -27512,7 +27520,7 @@ MonoBehaviour:
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 0
-  m_StreamingVersion: 20170927
+  m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
     TrackingTarget: {fileID: 0}
@@ -27653,24 +27661,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MoveX: 0
-  trueMagnitude: 0
   calcVelocity: {x: 0, y: 0}
   groundCast: {fileID: 281882622}
   rb2d: {fileID: 1078324750}
   <playerInput>k__BackingField: {fileID: 0}
   <playerLife>k__BackingField: {fileID: 0}
-  <playerShoot>k__BackingField: {fileID: 0}
+  <playerInteractor>k__BackingField: {fileID: 0}
   <maxSpeed>k__BackingField: 0
   <acceleration>k__BackingField: 0
   <groundDecceleration>k__BackingField: 0
   <turnDecceleration>k__BackingField: 0
   <airDecceleration>k__BackingField: 0
-  <jumpForce>k__BackingField: 0
+  jumpForce: 0
+  jumpForceSlowDownMagnitude: 0
   <normalGravity>k__BackingField: 0
   <fallGravity>k__BackingField: 0
-  <rollAcceleration>k__BackingField: 0
+  <jumpCutProportion>k__BackingField: 0
+  <afterFallVelocityCutProportion>k__BackingField: 0.9
   <maxRollSpeed>k__BackingField: 0
-  <rollMaxSpeedTime>k__BackingField: 0
+  <rollTime>k__BackingField: 0
+  <_rollRechargeTime>k__BackingField: 0
+  <rollAccelerationEndTimeProportion>k__BackingField: 0
+  <rollMaxSpeedEndTimeProportion>k__BackingField: 0
+  <rollIFramesStartTimeProportion>k__BackingField: 0
+  <rollIFramesDurationProportion>k__BackingField: 0
   DEBUG_endOnWalkSpeed: 0
   DEBUG_dodgewhenwalkspeedismax: 0
   DEBUG_canDodgeHeavy: 0
@@ -27681,15 +27695,13 @@ MonoBehaviour:
   jumpPressed: 0
   <coyoteTime>k__BackingField: 0
   <jumpBufferTime>k__BackingField: 0
+  <rollBufferTime>k__BackingField: 0
   jumping: 0
   falling: 0
-  isMeleeing: 0
   <maxFallVelocity>k__BackingField: 0
   Head: {fileID: 0}
   gunOBJ: {fileID: 0}
-  headAnim: {fileID: 0}
-  armAnim: {fileID: 0}
-  parentAnim: {fileID: 0}
+  anim: {fileID: 0}
   particles: {fileID: 0}
   layerGoThroughOnDodge:
     serializedVersion: 2
@@ -138669,6 +138681,9 @@ MonoBehaviour:
   CorpseBlockProjectile: 0
   invincibility: 0
   <durationOfCurrentStun>k__BackingField: 0
+  onDeathEvent:
+    m_PersistentCalls:
+      m_Calls: []
   blockKill: 1
   gun: {fileID: 1414742133}
   head: {fileID: 1601607145}
@@ -139651,12 +139666,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   followMouse: 1
   fullCharacter: {fileID: 1078324749}
-  headAnim: {fileID: 0}
-  armAnim: {fileID: 0}
-  parentAnim: {fileID: 0}
+  anim: {fileID: 0}
   notTurn: {fileID: 0}
   shouldRotate: 0
-  defaultRotation: {x: 0, y: 0, z: 0, w: 0}
+  backArm: {fileID: 0}
+  frontArm: {fileID: 0}
+  <frontArmOn>k__BackingField: 0
 --- !u!114 &1397413578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139673,11 +139688,13 @@ MonoBehaviour:
   initialPos: {x: 0, y: 0, z: 0}
   positionWhenEquipped: {x: 0, y: 0, z: 0}
   rotationWhenEquipped: {x: 0, y: 0, z: 0}
+  animatorForAgatha: {fileID: 0}
+  frontArmed: 0
+  animatorLayerName: 
   startBullets: 0
   currentBullets: 0
   spawnPoint: {fileID: 0}
   character: {fileID: 0}
-  <anim>k__BackingField: {fileID: 0}
   shooting: 0
   bullet: {fileID: 0}
   bulletCount: {fileID: 0}
@@ -149072,7 +149089,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 165937252229017518, guid: 7ca155c378b9f1048931f600c60c2dce, type: 3}
       propertyPath: orthographic size
-      value: 5.625
+      value: 5.22
       objectReference: {fileID: 0}
     - target: {fileID: 165937252229017518, guid: 7ca155c378b9f1048931f600c60c2dce, type: 3}
       propertyPath: m_NormalizedViewPortRect.x
@@ -150940,6 +150957,7 @@ MonoBehaviour:
   changeTutWait: 0
   restart: 1
   failDetector: {fileID: 1307500975}
+  nextScene: 
 --- !u!4 &2031469454
 Transform:
   m_ObjectHideFlags: 0
@@ -151421,11 +151439,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0b15bc515a0e064980a62272dc419a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!95 &2123736675 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 6750251097799536809, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
-  m_PrefabInstance: {fileID: 1011414595}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2131132677
 GameObject:
   m_ObjectHideFlags: 0

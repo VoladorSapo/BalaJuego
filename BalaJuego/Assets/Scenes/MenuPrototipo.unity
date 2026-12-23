@@ -371,6 +371,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aaabab133b0c4aa499624d6843f7ddb5, type: 3}
+--- !u!114 &98503343 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 797350371128472512, guid: aaabab133b0c4aa499624d6843f7ddb5, type: 3}
+  m_PrefabInstance: {fileID: 98503342}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007437dbca9c93e4f9dd210fdd037b44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &147530869
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -594,7 +605,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 537625728}
-  - component: {fileID: 537625727}
   m_Layer: 0
   m_Name: MenuController
   m_TagString: Untagged
@@ -602,23 +612,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &537625727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 537625726}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 949917c7223fe994792c19e38f72f669, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MainStateParent: {fileID: 0}
-  OptionStateParent: {fileID: 0}
-  CreditsStateParent: {fileID: 0}
-  skipCutsceneTogle: {fileID: 0}
-  skipTutorialTogge: {fileID: 0}
 --- !u!4 &537625728
 Transform:
   m_ObjectHideFlags: 0
@@ -1364,16 +1357,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1985397998}
-        m_TargetAssemblyTypeName: menuButton, Assembly-CSharp
-        m_MethodName: OnClick
-        m_Mode: 1
+      - m_Target: {fileID: 98503343}
+        m_TargetAssemblyTypeName: ditherTransition, Assembly-CSharp
+        m_MethodName: goIn
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: level_0
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1985397996
