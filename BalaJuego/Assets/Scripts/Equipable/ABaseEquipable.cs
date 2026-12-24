@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 public abstract class ABaseEquipable : MonoBehaviour, IEquipable
 {
@@ -21,7 +22,10 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
 
     protected Animator anim;
 
+    Action onGrab;
+
     public CharacterInteractor owner { get;private set; }
+  
     protected virtual void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
@@ -54,6 +58,7 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
         character.setEquipment(gameObject);
         transform.localScale = regularScale;
         owner = character;
+        onGrab?.Invoke();
     }
 
     public virtual void setAsEquipment(Transform equipmentParent)
@@ -86,7 +91,7 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
       
         transform.parent = null;
         owner.loseEquipment();
-        ThrowOutEquipmentController throwOut = GetComponent<ThrowOutEquipmentController>();
+        DropOutEquipmentController throwOut = GetComponent<DropOutEquipmentController>();
         if (throwOut != null)
         {
             Debug.Log("throOut");
@@ -122,4 +127,10 @@ public abstract class ABaseEquipable : MonoBehaviour, IEquipable
             spriteRenderer.sortingOrder = defaultsortingorder;
         }
     }
+
+    public void subscribeToOnGrab(Action action) {
+        onGrab += action;
+
+    }
+    public void unsubscribeFromOnGrab(Action action) { onGrab -= action; }
 }

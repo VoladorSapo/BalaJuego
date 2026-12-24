@@ -39,24 +39,24 @@ public class cameraController : MonoBehaviour
         transitionTimePassed = transitionTime + 1;
         cameraConfinerCollider.SetPath(0, Startvectors);
 
-        confiner.InvalidateCache();
+        confiner.InvalidateBoundingShapeCache();
 
     }
     // Update is called once per frame
     void Update()
     {
-        if (transitionTimePassed <= transitionTime)
-        {
-            transitionTimePassed += Time.deltaTime;
-            for (int i = 0; i < fromPoints.Length; i++)
-            {
-                currentPoints[i] = Vector2.Lerp(fromPoints[i], toPoints[i], transitionTimePassed / transitionTime);
-            }
+        //if (transitionTimePassed <= transitionTime)
+        //{
+        //    transitionTimePassed += Time.deltaTime;
+        //    for (int i = 0; i < fromPoints.Length; i++)
+        //    {
+        //        currentPoints[i] = Vector2.Lerp(fromPoints[i], toPoints[i], transitionTimePassed / transitionTime);
+        //    }
 
-            cameraConfinerCollider.SetPath(0, currentPoints);
+        //    cameraConfinerCollider.SetPath(0, currentPoints);
 
-            confiner.InvalidateCache();
-        }
+        //    confiner.InvalidateCache();
+        //}
     }
     public void changeRestartConfiners(Vector2[] newPoints)
     {
@@ -76,6 +76,12 @@ public class cameraController : MonoBehaviour
         toPoints[2] = new Vector2(RightX, downY);
         toPoints[3] = new Vector2(RightX, upY);
         transitionTimePassed = 0;
+        cameraConfinerCollider.pathCount = 2;
+
+        cameraConfinerCollider.SetPath(0, data.endArea.edgeCollider.points);
+        cameraConfinerCollider.SetPath(1, data.nextArea.edgeCollider.points);
+        confiner.InvalidateBoundingShapeCache();
+
 
         //     cameraConfinerCollider.SetPath(0, new[] {
         //         new Vector2(leftX, upY),
@@ -97,6 +103,10 @@ public class cameraController : MonoBehaviour
         toPoints[2] = new Vector2(data.endCollider.transform.position.x, data.startCollider.transform.position.y - data.startCollider.size.y / 2);
         toPoints[3] = new Vector2(data.endCollider.transform.position.x, data.endCollider.transform.position.y + data.startCollider.size.y / 2);
         transitionTimePassed = 0;
+        cameraConfinerCollider.pathCount = 1;
+        cameraConfinerCollider.SetPath(0, data.edgeCollider.points);
+
+        confiner.InvalidateBoundingShapeCache();
 
         //cameraConfinerCollider.SetPath(0, new[] {
         //    new Vector2(data.startCollider.transform.position.x , data.startCollider.transform.position.y+ data.startCollider.size.y / 2),

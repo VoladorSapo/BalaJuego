@@ -41,7 +41,6 @@ public class TutorialLife : ACharacterLife
                 {
                     head?.SetActive(false);
                 }
-                Debug.LogError("Morir");
                anim.Play("enemyDie");
 
                 //Animacion morir
@@ -61,7 +60,6 @@ public class TutorialLife : ACharacterLife
         }
         if (!blockKill)
         {
-            Debug.LogError("Die");
             GetComponent<AEnemyBehaviour>().setColor(false);
             //GetComponent<EnemyController>().enabled = false;
             GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;

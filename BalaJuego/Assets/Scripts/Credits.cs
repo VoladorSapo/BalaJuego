@@ -44,7 +44,5 @@ public class Credits : MonoBehaviour
     {
         SceneManager.LoadScene("MainMenu");
     }
-    public void goToScene(string scene) {
-        FindAnyObjectByType<ditherTransition>().goIn(scene);
-    }
+    
 }

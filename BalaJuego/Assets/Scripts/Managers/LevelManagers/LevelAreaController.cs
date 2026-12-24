@@ -15,6 +15,8 @@ public class LevelAreaController : MonoBehaviour
 
     Unity.Cinemachine.CinemachineVirtualCamera virtCamera;
 
+    [field: SerializeField] public EdgeCollider2D edgeCollider { get; private set; }
+
     bool started;
     [field: SerializeField] public BoxCollider2D startCollider { get; private set; }
     [field: SerializeField] public BoxCollider2D endCollider { get; private set; }
@@ -25,13 +27,15 @@ public class LevelAreaController : MonoBehaviour
     {
         if (collision.tag == "Player")
         {
-           // print("hey");
+            print("START");
+            print(collision.name);
             started = true;
             ServiceLocator.Instance.Get<ILevelController>().startArea(this);
 
             startCollider.gameObject.SetActive(true);
             endCollider.gameObject.SetActive(true);
             startTrigger.gameObject.SetActive(false);
+            edgeCollider.gameObject.SetActive(true);
 
             enemyDie(null);
 
@@ -48,6 +52,7 @@ public class LevelAreaController : MonoBehaviour
         {
             endCollider.gameObject.SetActive(false);
             startTrigger.gameObject.SetActive(false);
+            edgeCollider.gameObject.SetActive(false);
             started = false;
             ServiceLocator.Instance.Get<ILevelController>().endArea(this);
         }
@@ -67,6 +72,36 @@ public class LevelAreaController : MonoBehaviour
     }
     private void OnDestroy() {
         ServiceLocator.Instance.Get<ILevelController>().unSubscribeToRestart(restart);
+
+    }
+    [ContextMenu("Auto Find Enemies")]
+    public void findAllEnemies() {
+#if UNITY_EDITOR
+        if (!Application.isPlaying) {
+            PolygonCollider2D tempPoly = gameObject.AddComponent<PolygonCollider2D>();
+            tempPoly.isTrigger = true;
+            tempPoly.offset = edgeCollider.offset;
+            tempPoly.points = edgeCollider.points;
+
+            List<Collider2D> results = new List<Collider2D>();
+            tempPoly.Overlap(ContactFilter2D.noFilter, results);
+
+
+
+            DestroyImmediate(tempPoly);
+            results.Remove(edgeCollider);
+            enemies.Clear();
+
+            foreach (Collider2D coll in results) {
+                AEnemyBehaviour enemy = coll.GetComponent<AEnemyBehaviour>();
+                if (enemy != null && !enemies.Contains(enemy)) {
+                    enemies.Add(enemy);
+                }
+
+            }
+        }
+        aliveEnemies = enemies.Count;
+#endif
 
     }
 
@@ -89,5 +124,7 @@ public class LevelAreaController : MonoBehaviour
         startTrigger.gameObject.SetActive(true);
         startCollider.gameObject.SetActive(false);
         endCollider.gameObject.SetActive(false);
+        if(edgeCollider != null)
+        edgeCollider.gameObject.SetActive(false);
     }
 }

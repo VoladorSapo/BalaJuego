@@ -12523,7 +12523,6 @@ GameObject:
   - component: {fileID: 8566102992529787181}
   - component: {fileID: 8766017880059777212}
   - component: {fileID: 2016890369009946129}
-  - component: {fileID: 7370449510544794218}
   m_Layer: 7
   m_Name: Interactable
   m_TagString: Untagged
@@ -12684,10 +12683,34 @@ MonoBehaviour:
         m_CallState: 2
   mouseEnterEvent:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7796712034074094139}
+        m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
+        m_MethodName: setHover
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   mouseLeaveEvent:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7796712034074094139}
+        m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
+        m_MethodName: setHover
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onTimeStopEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -12726,21 +12749,6 @@ MonoBehaviour:
   sprite: {fileID: 2607897979270731590}
   colors:
   - {r: 0.4943396, g: 0.4943396, b: 0.4943396, a: 1}
---- !u!114 &7370449510544794218
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5276558439313912093}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2641106f98f5ce548826dc3e63b4a8cb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SizeHover
-  sprite: {fileID: 2607897979270731590}
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  HoverSize: 1.5
 --- !u!1 &6537344418045284242
 GameObject:
   m_ObjectHideFlags: 0

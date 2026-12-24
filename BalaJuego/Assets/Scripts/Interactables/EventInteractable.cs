@@ -49,15 +49,16 @@ public class EventInteractable : MonoBehaviour, IInteractable {
         }
         DestroyRespawnController respawnController = GetComponentInParent<DestroyRespawnController>();
         if (respawnController != null) {
-            respawnController.subscribeToRespawnAction(restart);
+            respawnController.subscribeToRespawnAction(()=> { restart(); isSelect = false; });
         }
         ServiceLocator.Instance.Get<IGameState>().subscribeToStateChange(onStateChange);
     }
+    //Fully restart, automatically unselected
     public void restart() {
-        isSelect = false;
         interactableActive = canInteractDefault;
         _checkInteractable();
     }
+
 
     private void onStateChange(object sender, stateData e) {
         switch (e.currentState) {

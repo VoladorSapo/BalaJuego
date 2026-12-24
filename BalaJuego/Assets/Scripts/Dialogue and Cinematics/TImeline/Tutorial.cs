@@ -182,10 +182,13 @@ namespace tutorial
             //Debug.Log(tutorial.grabDetector.reachableObjects[0]);
             //Debug.Log(tutorial.grabDetector.reachableObjects[0].getObj());
             //Debug.Log(tutorial.grabDetector.reachableObjects[0].getObj().GetComponentInParent<LinearProyectileMovement>());
-
-            tutorial.grabDetector.reachableObjects[0].getObj().GetComponentInParent<LinearProyectileMovement>().changeTimeMagnitude(this, new timeData(1,0));
-            switch (settingManager.Instance.getLanguage())
-            {
+            tutorial.StartCoroutine(delayStopBullet());
+           
+        }
+        IEnumerator delayStopBullet() {
+            yield return new WaitForSeconds(0.2f);
+            tutorial.grabDetector.reachableObjects[0].getObj().GetComponentInParent<LinearProyectileMovement>().changeTimeMagnitude(this, new timeData(1, 0));
+            switch (settingManager.Instance.getLanguage()) {
                 case Language.Spanish:
                     tutorial.TutorialText.text = "Cuando el tiempo está realentizado puedes hacer click en las BALAS que tengas cerca para AGARRARLAS y así conseguir munición";
 

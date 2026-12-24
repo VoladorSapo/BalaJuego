@@ -1,11 +1,14 @@
 ﻿using UnityEngine;
+using UnityEngine.Events;
 
-public class ThrowOutEquipmentController : MonoBehaviour
+public class DropOutEquipmentController : MonoBehaviour
 {
     Rigidbody2D rigidbody;
     [SerializeField] float throwForce = 10.0f;
     [SerializeField] Vector2 throwAngle = new Vector2(0, 1);
     Collider collider;
+    public UnityEvent OnDrop;
+
     private void Start()
     {
         collider = GetComponent<Collider>();
@@ -15,6 +18,7 @@ public class ThrowOutEquipmentController : MonoBehaviour
         {
             respawnController.subscribeToRespawnAction(resetPhysics);
         }
+        GetComponentInChildren<ABaseEquipable>().subscribeToOnGrab(resetPhysics);
     }
     public virtual void throwOut(CharacterInteractor owner)
     {
@@ -30,6 +34,7 @@ public class ThrowOutEquipmentController : MonoBehaviour
 
             rigidbody.bodyType = RigidbodyType2D.Dynamic;
         }
+        OnDrop.Invoke();
         rigidbody.AddForce(throwAngle.normalized * throwForce, ForceMode2D.Impulse);
     } 
 
