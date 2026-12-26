@@ -232,8 +232,11 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: -0.5, y: 0}
-  - {x: 0.5, y: 0}
+  - {x: 17.574318, y: -17.8121}
+  - {x: -22.7314, y: -17.536568}
+  - {x: -23.898148, y: 15.966377}
+  - {x: 17.574318, y: 14.385426}
+  - {x: 17.258133, y: -17.601307}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
