@@ -52,7 +52,7 @@ namespace tutorial
         public void startTutorial()
         {
             print("startTutorial");
-            if (!settingManager.Instance.skipTutorial)
+            if (!settingManager.skipTutorial)
             {
                 machine.SetState(new startTutorialState(this));
             }

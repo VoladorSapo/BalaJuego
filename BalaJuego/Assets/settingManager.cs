@@ -9,11 +9,13 @@ public class settingManager : MonoBehaviour
  [SerializeField]   Language currentLanguage;
 
     public static settingManager Instance;
-    [field:SerializeField] public bool skipCutscenes { get; private set; }
-    [field: SerializeField] public bool skipTutorial { get; private set; }
-    [field:SerializeField] public bool activatedTimer{ get; private set; }
+    [field: SerializeField] public static bool skipCutscenes;
+    [field: SerializeField] public static bool skipTutorial;
+    [field: SerializeField] public static bool activatedTimer = true;
 
-    [field: SerializeField] public GameConfiguration gameConfiguration { get; private set; }
+    [field: SerializeField] public static GameConfiguration gameConfiguration;
+    [SerializeField] GameConfiguration setGameConfiguration;
+
     public event EventHandler<Language> changeLanguageEvent;
 
     private void Awake()
@@ -21,6 +23,7 @@ public class settingManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+            gameConfiguration = setGameConfiguration;
             //DontDestroyOnLoad(gameObject);
         }
         else
@@ -74,7 +77,7 @@ public class menuSettingChanger:MonoBehaviour
     public void changeModeToggle(bool speedRun)
     {
        settingManager.Instance.changeCutsceneSetting(speedRun);
-        if (settingManager.Instance.skipCutscenes)
+        if (settingManager.skipCutscenes)
         {
             timerToggle.isOn = true;
         }

@@ -15,8 +15,8 @@ public class MenuController : MonoBehaviour
     {
         SetState(new MainMenuState(this));
         FindAnyObjectByType<TimerManager>().ResetTimer();
-        skipCutsceneTogle.isOn = settingManager.Instance.skipCutscenes;
-        skipTutorialTogge.isOn = settingManager.Instance.skipTutorial;
+        skipCutsceneTogle.isOn = settingManager.skipCutscenes;
+        skipTutorialTogge.isOn = settingManager.skipTutorial;
     }
 
     // Update is called once per frame

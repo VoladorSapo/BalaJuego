@@ -89,7 +89,7 @@ public class PlayerInteractor : CharacterInteractor
         //    shootBufferTimeCurrent -= Time.deltaTime;   
         //}
         bool hasInteracted = false;
-        if (settingManager.Instance.gameConfiguration.interactableGameStates.Contains(stateManager.getState()))
+        if (settingManager.gameConfiguration.interactableGameStates.Contains(stateManager.getState()))
         {
             RaycastHit2D hit = Physics2D.Raycast(Camera.main.ScreenToWorldPoint(Input.mousePosition), Vector2.zero, Mathf.Infinity, clickable);
             if (hit)
@@ -129,7 +129,7 @@ public class PlayerInteractor : CharacterInteractor
         
         if (playerInput.ShootDown)
         {
-            if (!hasInteracted && !reloading && canShoot && settingManager.Instance.gameConfiguration.shootAndUseEquipmentStates.Contains(stateManager.getState()))
+            if (!hasInteracted && !reloading && canShoot && settingManager.gameConfiguration.shootAndUseEquipmentStates.Contains(stateManager.getState()))
             {
                 if (currentEquipment != null)
                 {
@@ -157,15 +157,15 @@ public class PlayerInteractor : CharacterInteractor
         }
         if (stopBufferTimeCurrent > 0)
         {
-            if (settingManager.Instance.gameConfiguration.stopTimeStates.Contains(stateManager.getState()) && (shoot.getBullets() == 0 || settingManager.Instance.gameConfiguration.canStopTimeWithGunFull))
+            if (settingManager.gameConfiguration.stopTimeStates.Contains(stateManager.getState()) && (shoot.getBullets() == 0 || settingManager.gameConfiguration.canStopTimeWithGunFull))
             {
                 stopBufferTimeCurrent = 0;
                 musicManager.Instance.PlaySound("snd_startslowtime");
-                ServiceLocator.Instance.Get<ITimeManager>().changeTimeMagnitude(settingManager.Instance.gameConfiguration.slowDownTimeMagnitude);
+                ServiceLocator.Instance.Get<ITimeManager>().changeTimeMagnitude(settingManager.gameConfiguration.slowDownTimeMagnitude);
                 textoaviso.enabled = false;
 
             }
-            if (shoot.getBullets() > 0 && !settingManager.Instance.gameConfiguration.canStopTimeWithGunFull)
+            if (shoot.getBullets() > 0 && !settingManager.gameConfiguration.canStopTimeWithGunFull)
             {
                 textoaviso.enabled = true;
             }
@@ -264,7 +264,7 @@ public class PlayerInteractor : CharacterInteractor
     }
     void changeState(object sender, stateData data)
     {
-        if (settingManager.Instance.gameConfiguration.interactableGameStates.Contains(data.currentState))
+        if (settingManager.gameConfiguration.interactableGameStates.Contains(data.currentState))
         {
             grabDetector.gameObject.SetActive(true);
         }

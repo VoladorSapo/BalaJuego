@@ -129,7 +129,7 @@ public class cutsceneManager : MonoBehaviour,IcutsceneManager{
         if (timeline != null)
             director.playableAsset = timeline;
         endCutsceneAction = endAction;
-        if (timeline != null && (!settingManager.Instance.skipCutscenes || !currentData.canBeSkipped))
+        if (timeline != null && (!settingManager.skipCutscenes || !currentData.canBeSkipped))
         {
             isSkipingCutscene = false;
             director.time = 0;

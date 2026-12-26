@@ -299,7 +299,7 @@ public class PlayerMove : MonoBehaviour
     }
     void changeTimeMagnitude(object sender, timeData data)
     {
-        float trueMagnitude = settingManager.Instance.gameConfiguration.slowDownTimeMagnitudeAgatha;
+        float trueMagnitude = settingManager.gameConfiguration.slowDownTimeMagnitudeAgatha;
         float use = data.currentMagnitude == 1 ? 1 : trueMagnitude;
         timeMagnitude = use;
 
