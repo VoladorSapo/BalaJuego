@@ -9,7 +9,9 @@ public class ELevelAreaController : Editor
         base.OnInspectorGUI();
         if (!Application.isPlaying) {
             if (GUILayout.Button("Auto Find Enemies")) {
+                Undo.RecordObject(data, "Auto Find Enemies");
                 data.findAllEnemies();
+                PrefabUtility.RecordPrefabInstancePropertyModifications(data);
             }
         }
     }

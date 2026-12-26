@@ -76,8 +76,8 @@ public class LevelAreaController : MonoBehaviour
     }
     [ContextMenu("Auto Find Enemies")]
     public void findAllEnemies() {
-#if UNITY_EDITOR
         if (!Application.isPlaying) {
+
             PolygonCollider2D tempPoly = gameObject.AddComponent<PolygonCollider2D>();
             tempPoly.isTrigger = true;
             tempPoly.offset = edgeCollider.offset;
@@ -101,8 +101,6 @@ public class LevelAreaController : MonoBehaviour
             }
         }
         aliveEnemies = enemies.Count;
-#endif
-
     }
 
     void restart()
