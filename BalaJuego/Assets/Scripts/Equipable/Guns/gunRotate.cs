@@ -14,7 +14,7 @@ public class gunRotate : MonoBehaviour
     [SerializeField] Animator anim;
     //string currentStm = "MID";
 
-    [SerializeField] Transform notTurn;
+    [SerializeField] Transform[] notTurn;
 
     bool gameStateRotate;
   [SerializeField] protected bool shouldRotate;
@@ -50,7 +50,9 @@ public class gunRotate : MonoBehaviour
             //AnimatorExtensions.UpdateAnimatorBool(animators,"direction", true);
             if (anim.HasParameter("direction")) anim.SetBool("direction", true);
             fullCharacter.localScale = new Vector3(-1, 1, 1);
-            notTurn.eulerAngles = new Vector3(notTurn.eulerAngles.x, 180, notTurn.eulerAngles.z);
+            foreach (Transform t in notTurn) {
+                t.eulerAngles = new Vector3(t.eulerAngles.x, 180, t.eulerAngles.z);
+            }
 
         }
         else if (direction < 0)
@@ -58,7 +60,10 @@ public class gunRotate : MonoBehaviour
             //AnimatorExtensions.UpdateAnimatorBool(animators, "direction", false);
             if (anim.HasParameter("direction")) anim.SetBool("direction", false);
             fullCharacter.localScale = new Vector3(1, 1, 1);
-            notTurn.eulerAngles = new Vector3(notTurn.eulerAngles.x, 0, notTurn.eulerAngles.z);
+            foreach (Transform t in notTurn) {
+                t.eulerAngles = new Vector3(t.eulerAngles.x, 0, t.eulerAngles.z);
+
+            }
         }
         Vector3 reference = direction > 0 ? Vector3.forward : Vector3.back;
 

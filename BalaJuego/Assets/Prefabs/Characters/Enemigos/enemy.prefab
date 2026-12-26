@@ -279,7 +279,7 @@ Transform:
   m_LocalScale: {x: 22.4, y: 22.4, z: 22.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 8495180782676464857}
+  m_Father: {fileID: 2147724311338278068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &1095875678640651866
 CircleCollider2D:
@@ -3230,7 +3230,9 @@ MonoBehaviour:
   followMouse: 0
   fullCharacter: {fileID: 8495180782676464857}
   anim: {fileID: 1323886114722974759}
-  notTurn: {fileID: 870089694401125022}
+  notTurn:
+  - {fileID: 870089694401125022}
+  - {fileID: 2147724311338278068}
   shouldRotate: 1
   backArm: {fileID: 1795015496778214284}
   frontArm: {fileID: 1795015496778214284}
@@ -3258,7 +3260,6 @@ MonoBehaviour:
   currentBullets: 0
   spawnPoint: {fileID: 4444866350372652667}
   character: {fileID: 6334990230608845096}
-  <anim>k__BackingField: {fileID: 1323886114722974759}
   shooting: 0
   bullet: {fileID: 4778922938256658580, guid: 9edd249629eec8e4299c3c10923a784c, type: 3}
   bulletCount: {fileID: 4989959374442703076}
@@ -3477,11 +3478,10 @@ Transform:
   - {fileID: 66547162828844995}
   - {fileID: 3533842624202031517}
   - {fileID: 8344591796564426674}
-  - {fileID: 8129789187443673159}
   - {fileID: 2231111663232168574}
   - {fileID: 7345078840750814355}
   - {fileID: 5479108025161892734}
-  - {fileID: 4436307657318763857}
+  - {fileID: 2147724311338278068}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!70 &1299680029922915497
@@ -3570,6 +3570,9 @@ MonoBehaviour:
   CorpseBlockProjectile: 0
   invincibility: 0
   <durationOfCurrentStun>k__BackingField: 0
+  onDeathEvent:
+    m_PersistentCalls:
+      m_Calls: []
   gun: {fileID: 4787871131937498700}
   head: {fileID: 8298916624352723955}
   countText: {fileID: 3385076538322299424}
@@ -3592,6 +3595,7 @@ MonoBehaviour:
   <firstShootCadence>k__BackingField: 0.65
   <shootCadence>k__BackingField: 2
   <shootCadenceRandomRange>k__BackingField: 0.25
+  <reactToAgathaDelay>k__BackingField: 0
   <timeMagnitude>k__BackingField: 0
   <stunedCollider>k__BackingField: {fileID: 976643818112589819}
   <area>k__BackingField: {fileID: 0}
@@ -3691,7 +3695,7 @@ Transform:
   m_LocalScale: {x: 18.14, y: 18.14, z: 18.14}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 8495180782676464857}
+  m_Father: {fileID: 2147724311338278068}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &8568376009613152728
 CircleCollider2D:
@@ -6459,6 +6463,39 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!1 &7421384824934738423
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2147724311338278068}
+  m_Layer: 12
+  m_Name: NotTurn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2147724311338278068
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7421384824934738423}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8129789187443673159}
+  - {fileID: 4436307657318763857}
+  m_Father: {fileID: 8495180782676464857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7649349653079338078
 GameObject:
   m_ObjectHideFlags: 0

@@ -6537,7 +6537,8 @@ MonoBehaviour:
   followMouse: 1
   fullCharacter: {fileID: 3052987210979176980}
   anim: {fileID: 3044306764865592801}
-  notTurn: {fileID: 8817943855520556392}
+  notTurn:
+  - {fileID: 8817943855520556392}
   shouldRotate: 0
   backArm: {fileID: 1319140817180629563}
   frontArm: {fileID: 1268076701235001989}

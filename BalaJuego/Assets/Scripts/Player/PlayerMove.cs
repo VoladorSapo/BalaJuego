@@ -263,6 +263,7 @@ public class PlayerMove : MonoBehaviour
      //   print("plyerRestart");
         transform.position = initialPos;
         gameObject.SetActive(true);
+        anim.gameObject.SetActive(true);
         Head.SetActive(true);
         gunOBJ.SetActive(true);
         GetComponentInChildren<IGun>().restart();
