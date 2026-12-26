@@ -15,7 +15,6 @@ public class LevelAreaController : MonoBehaviour
 
     Unity.Cinemachine.CinemachineVirtualCamera virtCamera;
 
-    [field: SerializeField] public EdgeCollider2D edgeCollider { get; private set; }
 
     bool started;
     [field: SerializeField] public BoxCollider2D startCollider { get; private set; }
@@ -35,7 +34,6 @@ public class LevelAreaController : MonoBehaviour
             startCollider.gameObject.SetActive(true);
             endCollider.gameObject.SetActive(true);
             startTrigger.gameObject.SetActive(false);
-            edgeCollider.gameObject.SetActive(true);
 
             enemyDie(null);
 
@@ -52,7 +50,6 @@ public class LevelAreaController : MonoBehaviour
         {
             endCollider.gameObject.SetActive(false);
             startTrigger.gameObject.SetActive(false);
-            edgeCollider.gameObject.SetActive(false);
             started = false;
             ServiceLocator.Instance.Get<ILevelController>().endArea(this);
         }
@@ -80,8 +77,13 @@ public class LevelAreaController : MonoBehaviour
 
             PolygonCollider2D tempPoly = gameObject.AddComponent<PolygonCollider2D>();
             tempPoly.isTrigger = true;
-            tempPoly.offset = edgeCollider.offset;
-            tempPoly.points = edgeCollider.points;
+            List<Vector2> points = new List<Vector2>();
+
+            points.Add(transform.InverseTransformPoint(new Vector2(startCollider.transform.position.x, startCollider.transform.position.y + startCollider.size.y / 2)));
+            points.Add(transform.InverseTransformPoint(new Vector2(startCollider.transform.position.x, endCollider.transform.position.y - startCollider.size.y / 2)));
+            points.Add(transform.InverseTransformPoint(new Vector2(endCollider.transform.position.x, startCollider.transform.position.y - startCollider.size.y / 2)));
+            points.Add(transform.InverseTransformPoint(new Vector2(endCollider.transform.position.x, endCollider.transform.position.y + startCollider.size.y / 2)));
+            tempPoly.points = points.ToArray();
 
             List<Collider2D> results = new List<Collider2D>();
             tempPoly.Overlap(ContactFilter2D.noFilter, results);
@@ -89,7 +91,6 @@ public class LevelAreaController : MonoBehaviour
 
 
             DestroyImmediate(tempPoly);
-            results.Remove(edgeCollider);
             enemies.Clear();
 
             foreach (Collider2D coll in results) {
@@ -122,7 +123,5 @@ public class LevelAreaController : MonoBehaviour
         startTrigger.gameObject.SetActive(true);
         startCollider.gameObject.SetActive(false);
         endCollider.gameObject.SetActive(false);
-        if(edgeCollider != null)
-        edgeCollider.gameObject.SetActive(false);
     }
 }

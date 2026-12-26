@@ -78,18 +78,13 @@ public class cameraController : MonoBehaviour
         transitionTimePassed = 0;
         cameraConfinerCollider.pathCount = 2;
 
-        cameraConfinerCollider.SetPath(0, data.endArea.edgeCollider.points);
-        cameraConfinerCollider.SetPath(1, data.nextArea.edgeCollider.points);
+        cameraConfinerCollider.SetPath(0, new[] {
+                 new Vector2(leftX, upY),
+                    new Vector2(leftX, downY),
+                       new Vector2(RightX, downY),
+        new Vector2(RightX, upY), });
+
         confiner.InvalidateBoundingShapeCache();
-
-
-        //     cameraConfinerCollider.SetPath(0, new[] {
-        //         new Vector2(leftX, upY),
-        //            new Vector2(leftX, downY),
-        //               new Vector2(RightX, downY),
-        //new Vector2(RightX, upY), });
-
-        //     confiner.InvalidateCache();
     }
 
     void startArea(object sender, LevelAreaController data)
@@ -104,16 +99,12 @@ public class cameraController : MonoBehaviour
         toPoints[3] = new Vector2(data.endCollider.transform.position.x, data.endCollider.transform.position.y + data.startCollider.size.y / 2);
         transitionTimePassed = 0;
         cameraConfinerCollider.pathCount = 1;
-        cameraConfinerCollider.SetPath(0, data.edgeCollider.points);
-
+        cameraConfinerCollider.SetPath(0, new[] {
+            new Vector2(data.startCollider.transform.position.x , data.startCollider.transform.position.y+ data.startCollider.size.y / 2),
+            new Vector2(data.startCollider.transform.position.x , data.endCollider.transform.position.y  - data.startCollider.size.y / 2),
+            new Vector2(data.endCollider.transform.position.x, data.startCollider.transform.position.y - data.startCollider.size.y / 2),
+            new Vector2(data.endCollider.transform.position.x , data.endCollider.transform.position.y+ data.startCollider.size.y / 2) });
         confiner.InvalidateBoundingShapeCache();
-
-        //cameraConfinerCollider.SetPath(0, new[] {
-        //    new Vector2(data.startCollider.transform.position.x , data.startCollider.transform.position.y+ data.startCollider.size.y / 2),
-        //    new Vector2(data.startCollider.transform.position.x , data.endCollider.transform.position.y  - data.startCollider.size.y / 2),
-        //    new Vector2(data.endCollider.transform.position.x, data.startCollider.transform.position.y - data.startCollider.size.y / 2),
-        //    new Vector2(data.endCollider.transform.position.x , data.endCollider.transform.position.y+ data.startCollider.size.y / 2) });
-        //confiner.InvalidateCache();
 
 
     }

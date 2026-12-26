@@ -132,7 +132,6 @@ MonoBehaviour:
   botellas: []
   intactBottles: 0
   colliders: {fileID: 6845922517931177207}
-  <edgeCollider>k__BackingField: {fileID: 3079176272210394075}
   <startCollider>k__BackingField: {fileID: 7129912808597472261}
   <endCollider>k__BackingField: {fileID: 1051841244242196534}
   <startTrigger>k__BackingField: {fileID: 3234353940518248241}
