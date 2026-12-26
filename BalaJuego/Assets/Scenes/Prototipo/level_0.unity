@@ -72593,7 +72593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc7114e4f1875e048b8f417629e69fc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::cutsceneCaller
-  actionType: 1
+  actionType: 0
   _tutorial: {fileID: 1138825137}
   nextScene: 
   timeline: {fileID: 0}
