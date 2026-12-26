@@ -59,7 +59,10 @@ public class PlayerDodgeRollState : PlayerBaseState
         {
             currentvelocity = player.calcVelocity.x;
         }
+        Debug.Log("oldcurrentvelocity" + currentvelocity);
+        Debug.Log("acceleration" + (useAcell * Time.fixedDeltaTime * player.timeMagnitude));
         currentvelocity = Mathf.MoveTowards(currentvelocity, realobjspeed, useAcell * Time.fixedDeltaTime * player.timeMagnitude);
+        Debug.Log("currentvelocity" + currentvelocity);
 
         player.calcVelocity.x = currentvelocity * tangent.x;
         player.calcVelocity.y = currentvelocity * tangent.y;
@@ -94,9 +97,9 @@ public class PlayerDodgeRollState : PlayerBaseState
                     {
                         objspeed = 0;
                     }
-                    useAcell = player.maxRollSpeed /(player.rollTime - timePassed);
+                    useAcell = (player.maxRollSpeed - player.maxSpeed) / (player.rollTime * (1- player.rollMaxSpeedEndTimeProportion));
 
-                    //Debug.Log($"RollPhaseChange: {rollPhase}");
+                    Debug.Log($"RollPhaseChange ACELERATION: {useAcell}");
 
                 }
                 break;
