@@ -127,6 +127,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1232098441}
     m_Modifications:
+    - target: {fileID: 1095875678640651866, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
+      propertyPath: m_Radius
+      value: 0.62393856
+      objectReference: {fileID: 0}
+    - target: {fileID: 1095875678640651866, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
+      propertyPath: m_Offset.x
+      value: -0.37606156
+      objectReference: {fileID: 0}
     - target: {fileID: 6334990230608845096, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: m_Name
       value: enemy (12)
@@ -2892,11 +2900,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1095875678640651866, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: m_Radius
-      value: 0.5858868
+      value: 0.47214663
       objectReference: {fileID: 0}
     - target: {fileID: 1095875678640651866, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: m_Offset.x
-      value: 0
+      value: -0.11374014
       objectReference: {fileID: 0}
     - target: {fileID: 4395345927782291892, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: differentFirstShootCadence
@@ -2956,11 +2964,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8568376009613152728, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: m_Radius
-      value: 0.5403813
+      value: 0.51341474
       objectReference: {fileID: 0}
     - target: {fileID: 8568376009613152728, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: m_Offset.x
-      value: -0.07784401
+      value: -0.104810596
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -73025,6 +73033,14 @@ PrefabInstance:
       propertyPath: 'enemies.Array.data[1]'
       value: 
       objectReference: {fileID: 1254210755}
+    - target: {fileID: 7129912808597472261, guid: b8b5e48a29bccda40b424f279d31fd8d, type: 3}
+      propertyPath: m_Size.x
+      value: 0.9923248
+      objectReference: {fileID: 0}
+    - target: {fileID: 7129912808597472261, guid: b8b5e48a29bccda40b424f279d31fd8d, type: 3}
+      propertyPath: m_Offset.x
+      value: -5.6344833
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -76171,6 +76187,34 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 583251676810229063, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 583251676810229063, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 583251676810229063, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 583251676810229063, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 583251676810229063, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 583251676810229063, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 583251676810229063, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 675058292531575788, guid: 630ac26a14f12b841a82f3563b70cfd2, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -76606,6 +76650,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1232098441}
     m_Modifications:
+    - target: {fileID: 1095875678640651866, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
+      propertyPath: m_Radius
+      value: 0.5452355
+      objectReference: {fileID: 0}
+    - target: {fileID: 1095875678640651866, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.45476454
+      objectReference: {fileID: 0}
     - target: {fileID: 6334990230608845096, guid: 764b99ceae0425c4c85c558e7d8e6542, type: 3}
       propertyPath: m_Name
       value: enemy (8)
