@@ -20,7 +20,7 @@ public class CharacterInteractor:MonoBehaviour, IDetectable
         var anim = GetComponentsInChildren<Animator>(true)[1];
         if (anim != null)
         {
-            if (!_hasAnything)
+            if (_equipment == null)
             {
                 if (shoot.getBullets() == 0)
                 {

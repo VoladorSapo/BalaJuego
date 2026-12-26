@@ -336,6 +336,11 @@ public class PlayerInteractor : CharacterInteractor
         }
         return base.getGun();
     }
+
+    internal void recoverPlayerGun() {
+        changePlayerGun(getEquipment() != null || shoot.getBullets() > 0, getEquipment());
+
+    }
 }
 
 public class characterGunChangeData

@@ -18,8 +18,9 @@ public class PlayerDodgeRollState : PlayerBaseState
     }
     public override void OnEnter() {
         base.OnEnter();
-        Debug.Log("START ROLL");
+        Debug.Log($"START ROLL {rb2d.linearVelocity}" );
         player.anim.Play("roll");
+
         player.playerInteractor.setCanShoot(false);
         player.CurrentRollRechargeTime = player._rollRechargeTime;
         dodgeRollDirection = player.MoveX == 0 ? -(int)player.transform.localScale.x : player.MoveX;
@@ -46,8 +47,9 @@ public class PlayerDodgeRollState : PlayerBaseState
         {
             tangent.x = 1;
         }
-        Debug.Log("tangent" + tangent);
         float realobjspeed = objspeed * player.timeMagnitude;
+        Debug.Log("realobjspeed" + realobjspeed);
+
         float currentvelocity;
         if (tangent.x > 0.01f)
         {

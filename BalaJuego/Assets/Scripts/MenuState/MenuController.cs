@@ -14,7 +14,7 @@ public class MenuController : MonoBehaviour
     void Start()
     {
         SetState(new MainMenuState(this));
-        FindAnyObjectByType<TimerManager>().Reset();
+        FindAnyObjectByType<TimerManager>().ResetTimer();
         skipCutsceneTogle.isOn = settingManager.Instance.skipCutscenes;
         skipTutorialTogge.isOn = settingManager.Instance.skipTutorial;
     }

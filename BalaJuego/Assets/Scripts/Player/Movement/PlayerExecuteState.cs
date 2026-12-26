@@ -9,6 +9,7 @@ public class PlayerExecuteState : PlayerBaseState
     public override void OnEnter()
     {
         base.OnEnter();
+        player.playerInteractor.setCanShoot(false);
 
         player.playerLife.setInvincibility(true);
         player.calcVelocity = Vector2.zero;
@@ -23,6 +24,7 @@ public class PlayerExecuteState : PlayerBaseState
     public override void OnExit()
     {
         base.OnExit();
+        player.playerInteractor.setCanShoot(true);
 
         player.playerLife.setInvincibility(false);
         foreach (GameObject o in player.playerInteractor.hidewhenMelee)

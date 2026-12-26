@@ -7,7 +7,7 @@ using UnityEngine;
 public class TimerManager : MonoBehaviour, ITimer
 {
     bool runningTime = false;
-    [SerializeField] float TimePassed;
+    [SerializeField] static float TimePassed;
     static TimerManager Instance;  
 
     private void Awake()
@@ -15,7 +15,7 @@ public class TimerManager : MonoBehaviour, ITimer
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
+           // DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -26,7 +26,9 @@ public class TimerManager : MonoBehaviour, ITimer
     // Start is called before the first frame update
     void Start()
     {
-
+        if (ServiceLocator.Instance != null) {
+            ServiceLocator.Instance.Get<ILevelController>().subscribeToTrueStart(ResetTimer);
+        }
     }
 
     private void changeState(object sender, stateData e)
@@ -74,7 +76,7 @@ public class TimerManager : MonoBehaviour, ITimer
         return new TimePoints(TimePassed);
     }
 
-    public void Reset()
+    public void ResetTimer()
     {
         TimePassed = 0;
     }

@@ -10,6 +10,7 @@ public class EDestroyRespawnController : Editor
         if (Application.isPlaying) {
             if (GUILayout.Button("Update Respawn Position")) {
                 data.SetTransform();
+                data.setRespawn(true);
             }
             if (GUILayout.Button("Restart")) {
                 data.InvokeRespawn();

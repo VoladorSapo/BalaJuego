@@ -4,10 +4,12 @@ public class AnimatorLayerManager : MonoBehaviour
 {
     [SerializeField] string[] pickfromLayers;
     Animator anim;
+    PlayerInteractor player;
 
     private void Start()
     {
         anim = GetComponent<Animator>();
+        player = GetComponentInParent<PlayerInteractor>();
     }
     public void PickLayer(string targetLayer)
     {
@@ -34,5 +36,10 @@ public class AnimatorLayerManager : MonoBehaviour
         anim.runtimeAnimatorController = runtimeAnimatorController;
         anim.Play(hash, 0, t);
         anim.Update(0f);
+    }
+    private void OnEnable() {
+        if (player != null) {
+            player.recoverPlayerGun();
+        }
     }
 }

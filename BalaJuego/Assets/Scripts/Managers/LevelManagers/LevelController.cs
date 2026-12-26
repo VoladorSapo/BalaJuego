@@ -9,7 +9,11 @@ public class LevelController : MonoBehaviour, ILevelController
 {
 
     [SerializeField] LevelAreaController currentArea;
+    //Called every time the game restarts
     Action restartEvent;
+    //Called ONCE when level starts
+    Action trueStartEvent;
+
     EventHandler<AreaData> endAreaEvent;
     EventHandler<LevelAreaController> startAreaEvent;
 
@@ -87,6 +91,13 @@ public class LevelController : MonoBehaviour, ILevelController
         restartEvent -= response;
     }
 
+    public void subscribeToTrueStart(Action response) {
+        restartEvent += response;
+
+    }
+    public void unSubscribeToTrueStart(Action response) {
+        restartEvent -= response;
+    }
 
     public void subscribeToAreaEnd(EventHandler<AreaData> response)
     {
@@ -139,10 +150,6 @@ public class LevelController : MonoBehaviour, ILevelController
 
     public void reStart()
     {
-        foreach (var item in FindObjectsByType<MonoBehaviour>().OfType<IProyectile>())
-        {
-            //Destroy(item.getObj().gameObject);
-        }
         restartEvent.Invoke();
     }
 

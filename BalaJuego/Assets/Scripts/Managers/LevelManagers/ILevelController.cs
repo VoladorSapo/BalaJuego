@@ -12,6 +12,9 @@ public interface ILevelController: IService
     public void reStart();
     public void subscribeToRestart(Action response);
     public void unSubscribeToRestart(Action response);
+
+    public void subscribeToTrueStart(Action response);
+    public void unSubscribeToTrueStart(Action response);
     public void subscribeToAreaEnd(EventHandler<AreaData> response);
 
 
