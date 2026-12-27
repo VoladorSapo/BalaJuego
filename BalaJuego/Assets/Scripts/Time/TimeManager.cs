@@ -139,19 +139,26 @@ public class TimeManager : MonoBehaviour,ITimeManager
     void Update() {
         switch (gameState) {
             case IGameState.gameState.NormalTime:
-                _currentTimeStopLeft  = MathF.Min( _currentTimeStopLeft + (Time.deltaTime /** timeMagnitude*/),timeStopLimit);
+                AddExtraTimeStop(Time.deltaTime);
                 break;
          
             case IGameState.gameState.SlowDown:
-                _currentTimeStopLeft = MathF.Max(_currentTimeStopLeft - (Time.deltaTime /** timeMagnitude*/), 0);
-                if(_currentTimeStopLeft <= 0) {
-                    changeTimeMagnitude(1);
-                }
+                RemoveExtraTimeStop(Time.deltaTime);
                 break;
             default:
                 break;
         }
         timeLeftEvent?.Invoke(_currentTimeStopLeft);
+    }
+
+    public void AddExtraTimeStop(float add) {
+        _currentTimeStopLeft = MathF.Min(_currentTimeStopLeft + (add), timeStopLimit);
+    }
+    public void RemoveExtraTimeStop(float remove) {
+        _currentTimeStopLeft = MathF.Max(_currentTimeStopLeft - (remove), 0);
+        if (_currentTimeStopLeft <= 0) {
+            changeTimeMagnitude(1);
+        }
     }
     //IEnumerator timeLimitReset() 
     //{

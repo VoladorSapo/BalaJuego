@@ -11,7 +11,8 @@ public interface ITimeManager : IService
     public void subscribeToTimeLeftEvent(Action<float> response);
 
     public void unSubscribeToTimeLeftEvent(Action<float> response);
-  
+    public void AddExtraTimeStop(float add);
+    public void RemoveExtraTimeStop(float remove);
 
     public float getMagnitude();
     public float getMaxTimeStopDuration();

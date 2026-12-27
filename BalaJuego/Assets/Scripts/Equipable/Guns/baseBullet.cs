@@ -1,4 +1,6 @@
-﻿public class baseBullet : EffectSource
+﻿using UnityEngine;
+
+public class baseBullet : EffectSource
 {
     public void grabBullet(PlayerInteractor player)
     {
@@ -8,4 +10,6 @@
         Destroy(gameObject);
 
     }
+    
+
 }
