@@ -114,7 +114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   timeMagnitude: 0
-  timeLimit: 2
+  timeStopLimit: 2
 --- !u!114 &5543948199045982780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247,7 +247,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d317743218e8e364c9e098cccc86cbd5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TimePassed: 0
 --- !u!114 &1950097893277187674
 MonoBehaviour:
   m_ObjectHideFlags: 0

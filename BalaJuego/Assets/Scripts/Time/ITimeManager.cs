@@ -8,7 +8,14 @@ public interface ITimeManager : IService
 
     public void unSubscribeToTimeChange(EventHandler<timeData> response);
 
+    public void subscribeToTimeLeftEvent(Action<float> response);
+
+    public void unSubscribeToTimeLeftEvent(Action<float> response);
+  
+
     public float getMagnitude();
+    public float getMaxTimeStopDuration();
     public void endSlow();
+
 
 }

@@ -1,13 +1,17 @@
 ﻿using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public class TimeManager : MonoBehaviour,ITimeManager
 {
  [SerializeField]   private float timeMagnitude;
-    [SerializeField] float timeLimit;
+    [SerializeField] float timeStopLimit;
+    float _currentTimeStopLeft;
 
     public event EventHandler<timeData> onTimeChange;
+    public event Action<float> timeLeftEvent;
 
     Coroutine waiting;
 
@@ -15,6 +19,7 @@ public class TimeManager : MonoBehaviour,ITimeManager
 
     timeData currentTimeData;
 
+    IGameState.gameState gameState;
     void Start()
     {
         ServiceLocator.Instance.Get<IGameState>().subscribeToStateChange(changeState);
@@ -24,6 +29,7 @@ public class TimeManager : MonoBehaviour,ITimeManager
     public void Instantiate()
     {
         timeMagnitude = 1;
+
     }
 
     public void changeTimeMagnitude(float newMagnitude, bool inf = false)
@@ -38,7 +44,7 @@ public class TimeManager : MonoBehaviour,ITimeManager
 
         if (newMagnitude < 1 && !inf)
         {
-            waiting = StartCoroutine(timeLimitReset());
+           // waiting = StartCoroutine(timeLimitReset());
         }
     }
 
@@ -56,16 +62,28 @@ public class TimeManager : MonoBehaviour,ITimeManager
         onTimeChange -= response;
 
     }
+    public void subscribeToTimeLeftEvent(Action<float> response) {
+        timeLeftEvent += response;
+        //if (currentTimeData != null) {
+            response(_currentTimeStopLeft);
+       // }
+    }
 
+    public void unSubscribeToTimeLeftEvent(Action<float> response) {
+        timeLeftEvent -= response;
+
+    }
     public float getMagnitude() => timeMagnitude;
 
     public void restart()
     {
         changeTimeMagnitude(1);
+        _currentTimeStopLeft = timeStopLimit;
 
     }
     public void changeState(object sender, stateData data)
     {
+        gameState = data.currentState;
         switch (data.currentState)
         {
             case IGameState.gameState.Paused:
@@ -118,23 +136,40 @@ public class TimeManager : MonoBehaviour,ITimeManager
                 break;
         }
     }
-    IEnumerator timeLimitReset() 
-    {
-        hasChanged = false;
-        int rounds = 10;
-        for (int i = 0; i < rounds; i++)
-        {
-            yield return new WaitForSeconds(timeLimit / rounds);
-            if(hasChanged)
-            {
-                yield break;
-            }
+    void Update() {
+        switch (gameState) {
+            case IGameState.gameState.NormalTime:
+                _currentTimeStopLeft  = MathF.Min( _currentTimeStopLeft + (Time.deltaTime /** timeMagnitude*/),timeStopLimit);
+                break;
+         
+            case IGameState.gameState.SlowDown:
+                _currentTimeStopLeft = MathF.Max(_currentTimeStopLeft - (Time.deltaTime /** timeMagnitude*/), 0);
+                if(_currentTimeStopLeft <= 0) {
+                    changeTimeMagnitude(1);
+                }
+                break;
+            default:
+                break;
         }
-        if (!hasChanged)
-        {
-         //  changeTimeMagnitude(1);
-        }
+        timeLeftEvent?.Invoke(_currentTimeStopLeft);
     }
+    //IEnumerator timeLimitReset() 
+    //{
+    //    //hasChanged = false;
+    //    //int rounds = 10;
+    //    //for (int i = 0; i < rounds; i++)
+    //    //{
+    //    //    yield return new WaitForSeconds(timeStopLimit / rounds);
+    //    //    if(hasChanged)
+    //    //    {
+    //    //        yield break;
+    //    //    }
+    //    //}
+    //    //if (!hasChanged)
+    //    //{
+    //    //   changeTimeMagnitude(1);
+    //    //}
+    //}
 
     public void endSlow()
     {
@@ -143,4 +178,6 @@ public class TimeManager : MonoBehaviour,ITimeManager
            changeTimeMagnitude(1);
         }
     }
+
+    public float getMaxTimeStopDuration() => timeStopLimit;
 }

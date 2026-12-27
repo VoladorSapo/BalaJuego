@@ -219,12 +219,12 @@ public class PlayerInteractor : CharacterInteractor
     public void getBullet()
     {
         musicManager.Instance.PlaySoundPitch("snd_reload");
-        reloading = true;
+        reloading = false;
         bulletPick.Play();
         anim.Play("gunReload", anim.GetLayerIndex("B_Arm_Actions"));
         anim.GetComponent<AnimatorLayerManager>().PickLayer("Base_gun");
         changePlayerGun(true);
-        ServiceLocator.Instance.Get<ITimeManager>().changeTimeMagnitude(1);
+     //  ServiceLocator.Instance.Get<ITimeManager>().changeTimeMagnitude(1);
 
     }
     public override void setEquipment(GameObject interactableObj)

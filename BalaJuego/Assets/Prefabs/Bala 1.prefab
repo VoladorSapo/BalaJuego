@@ -15047,43 +15047,25 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  setOnRadiusEvent:
+  interactableEvent:
     m_PersistentCalls:
       m_Calls: []
-  mouseEnter:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7796712034074094139}
-        m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
-        m_MethodName: setHover
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  mouseLeave:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7796712034074094139}
-        m_TargetAssemblyTypeName: SizeHover, Assembly-CSharp
-        m_MethodName: setHover
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onTimeStop:
+  notInteractableEvent:
     m_PersistentCalls:
       m_Calls: []
-  canInteract: 1
+  mouseEnterEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  mouseLeaveEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onTimeStopEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  customCondition:
+    hasCustomCondition: 0
+    condition: {fileID: 0}
+  interactableActive: 0
   onlyInteractableOnce: 1
 --- !u!1 &6537344418045284242
 GameObject:
