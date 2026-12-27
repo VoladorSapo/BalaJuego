@@ -2,7 +2,7 @@
 using UnityEngine;
 public interface ILevelController: IService
 {
-    public void trueStart();
+    public void trueStartLevel(bool checkForCutscene = true);
     public void endArea(LevelAreaController area);
     public void startArea(LevelAreaController area);
 

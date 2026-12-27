@@ -83,11 +83,11 @@ public class cutsceneCaller : MonoBehaviour
                     if (_tutorial != null && _tutorial.enabled)
                         _tutorial.startTutorial();
                     else
-                        ServiceLocator.Instance.Get<ILevelController>().reStart();
+                        ServiceLocator.Instance.Get<ILevelController>().trueStartLevel(false);
                 };
                 break;
             case postCutsceneAction.StartLevel:
-                _action = () => { ServiceLocator.Instance.Get<ILevelController>().reStart(); };
+                _action = () => { ServiceLocator.Instance.Get<ILevelController>().trueStartLevel(false); };
                 break;
             case postCutsceneAction.Continue:
                 _action = () => { ServiceLocator.Instance.Get<IGameState>().setState(IGameState.gameState.NormalTime); };

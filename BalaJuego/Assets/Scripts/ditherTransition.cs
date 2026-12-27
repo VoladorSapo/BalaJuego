@@ -30,7 +30,7 @@ public class ditherTransition : MonoBehaviour
     {
         if (ServiceLocator.Instance != null)
         {
-            ServiceLocator.Instance.Get<ILevelController>().trueStart();
+            ServiceLocator.Instance.Get<ILevelController>().trueStartLevel();
         }
 
     }

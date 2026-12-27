@@ -36,10 +36,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Prototipo/creditos_prototipo.unity
     guid: e6194cb397b4dc54d8ed38134de25d06
   - enabled: 1
-    path: Assets/Scenes/level_0.unity
-    guid: b28302099a77a7d45b9eb26cfa3b8577
-  - enabled: 0
-    path: Assets/Scenes/level_0diego.unity
+    path: Assets/Scenes/Prototipo/level_0.unity
     guid: b166c2904a0ea464e84e301b3b65152f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 0c7f6ae5358743d468c962c0b59b3072, type: 3}

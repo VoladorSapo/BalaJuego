@@ -45,9 +45,9 @@ public class LevelController : MonoBehaviour, ILevelController
             }
         }
     }
-    public void trueStart()
+    public void trueStartLevel(bool checkForCutscene = true)
     {
-        if (cutsceneStart != null)
+        if (checkForCutscene && cutsceneStart != null)
         {
             cutsceneStart.PlayCutscene();
             //StartCoroutine(lateStart());
@@ -69,6 +69,7 @@ public class LevelController : MonoBehaviour, ILevelController
         }
         else
         {
+            trueStartEvent?.Invoke();
             reStart();
         }
     }
@@ -92,11 +93,11 @@ public class LevelController : MonoBehaviour, ILevelController
     }
 
     public void subscribeToTrueStart(Action response) {
-        restartEvent += response;
+        trueStartEvent += response;
 
     }
     public void unSubscribeToTrueStart(Action response) {
-        restartEvent -= response;
+        trueStartEvent -= response;
     }
 
     public void subscribeToAreaEnd(EventHandler<AreaData> response)
@@ -126,8 +127,9 @@ public class LevelController : MonoBehaviour, ILevelController
     public void endArea(LevelAreaController area)
     {
         currentArea = null;
-
-        AreaData data = new AreaData(area, areas[areas.IndexOf(area) + 1]);
+        int nextAreaIndex = areas.IndexOf(area)+1;
+        LevelAreaController nextArea = areas.Count > nextAreaIndex ? areas[nextAreaIndex] : null;
+        AreaData data = new AreaData(area, nextArea);
         endAreaEvent.Invoke(this, data);
     }
     public void startArea(LevelAreaController area)
@@ -152,7 +154,6 @@ public class LevelController : MonoBehaviour, ILevelController
     {
         restartEvent.Invoke();
     }
-
     public void Instantiate()
     {
 
