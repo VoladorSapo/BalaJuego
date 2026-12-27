@@ -106,7 +106,7 @@ public class EnemyLife : ACharacterLife
     {
         base.Execute(executioner);
         GetComponent<AEnemyBehaviour>().setColor(false);
-        behaviour.stateMachine.ForceSetState(new EnemyDeadState(behaviour));
+        behaviour.stateMachine.ForceSetState(new EnemyDeadState(behaviour),false);
         dead = true;
         transform.localScale = new Vector3(getDirectionForMelee(transform.position,executioner.transform.position,transform.localScale.z),1,1);
         anim.Play("melee");
