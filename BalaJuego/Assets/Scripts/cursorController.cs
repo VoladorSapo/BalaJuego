@@ -134,7 +134,7 @@ public class cursorController : MonoBehaviour
     }
     public void slow()
     {
-        anim.Play("slow",-1,0);
+        //anim.Play("slow",-1,0);
 
     }
     private void OnMouseOver()

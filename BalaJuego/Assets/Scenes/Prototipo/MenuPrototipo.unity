@@ -760,7 +760,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: prototipo 0.0.1 - 26/12/26
+  m_text: prototipo 0.0.2 - 27/12/26
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3af57820c0a4f03469261b1eb34ecca7, type: 2}
   m_sharedMaterial: {fileID: 8373514223469941313, guid: 3af57820c0a4f03469261b1eb34ecca7, type: 2}
