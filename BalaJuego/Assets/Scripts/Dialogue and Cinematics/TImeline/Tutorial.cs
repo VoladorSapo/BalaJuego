@@ -256,7 +256,7 @@ namespace tutorial
 
                     break;
                 case Language.English:
-                    tutorial.TutorialText.text = "Enemies have LIMITED BULLETS. Manage time and ammo or you'll have to RESTART THE LEVEL by pressing ESC.";
+                    tutorial.TutorialText.text = "Enemies have LIMITED BULLETS. Manage time and ammo and use objects and weapons to defeat them.";
 
                     break;
                 case Language.Catalan:

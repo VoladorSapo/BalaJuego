@@ -5470,8 +5470,9 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  fadeOutTime: 0.2
-  fadeInTime: 0.2
+  darkFactor: 0.2
+  fadeOutTime: 0.3
+  fadeInTime: 0.3
 --- !u!1 &1726265795023342833
 GameObject:
   m_ObjectHideFlags: 0

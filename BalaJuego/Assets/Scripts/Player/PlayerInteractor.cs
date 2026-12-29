@@ -11,7 +11,7 @@ public class PlayerInteractor : CharacterInteractor
 {
 
     //[SerializeField] private float slowDownMagnitude;
-    [SerializeField] TMP_Text textoaviso;
+    //[SerializeField] TMP_Text textoaviso;
     [SerializeField] private PlayerInput playerInput;
 
     IGameState stateManager;
@@ -63,7 +63,7 @@ public class PlayerInteractor : CharacterInteractor
     protected override void Start()
     {
         currentHoveredInteractable = null;
-        textoaviso.enabled = false;
+        //textoaviso.enabled = false;
         hasBottle = false;
         executionCamera.SetActive(false);
         stateManager = ServiceLocator.Instance.Get<IGameState>();
@@ -140,7 +140,7 @@ public class PlayerInteractor : CharacterInteractor
 
                     if (shoot.shoot())
                     {
-                        textoaviso.enabled = false;
+                        //textoaviso.enabled = false;
                     }
                 }
             }
@@ -162,18 +162,18 @@ public class PlayerInteractor : CharacterInteractor
                 stopBufferTimeCurrent = 0;
                 musicManager.Instance.PlaySound("snd_startslowtime");
                 ServiceLocator.Instance.Get<ITimeManager>().changeTimeMagnitude(settingManager.gameConfiguration.slowDownTimeMagnitude);
-                textoaviso.enabled = false;
+                //textoaviso.enabled = false;
 
             }
             if (shoot.getBullets() > 0 && !settingManager.gameConfiguration.canStopTimeWithGunFull)
             {
-                textoaviso.enabled = true;
+                //textoaviso.enabled = true;
             }
         }
         if (playerInput.StopTimeUp)
         {
             stopBufferTimeCurrent = 0;
-            textoaviso.enabled = false;
+            //textoaviso.enabled = false;
             if (stateManager.getState() == IGameState.gameState.SlowDown)
             {
                 musicManager.Instance.PlaySound("snd_stopslowtime");
@@ -287,10 +287,10 @@ public class PlayerInteractor : CharacterInteractor
     public void restart()
     {
         //textoaviso.enabled = false;
-        if (textoaviso.enabled == true)
-        {
-            StartCoroutine(waitTurnOFfBulletAdvice());
-        }
+        //if (textoaviso.enabled == true)
+        //{
+        //    StartCoroutine(waitTurnOFfBulletAdvice());
+        //}
         currentHoveredInteractable = null;
         changePlayerGun(false);
         reloading = false;
@@ -304,12 +304,12 @@ public class PlayerInteractor : CharacterInteractor
         for (int i = 0; i < 10; i++)
         {
             yield return new WaitForSeconds(5f / 10f);
-            if (textoaviso.enabled == false)
-            {
-                yield break;
-            }
+            //if (textoaviso.enabled == false)
+            //{
+            //    yield break;
+            //}
         }
-        textoaviso.enabled = false;
+        //textoaviso.enabled = false;
     }
 
     public void returnToNormalCamera()
