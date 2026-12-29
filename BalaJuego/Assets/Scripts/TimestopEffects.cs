@@ -400,5 +400,5 @@ public class TimestopEffects : MonoBehaviour
     private void OnDisable()
     {
         ResetEffectsImmediate();
-    }
+    }       
 }
