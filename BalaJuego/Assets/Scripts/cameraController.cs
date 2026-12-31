@@ -64,6 +64,11 @@ public class cameraController : MonoBehaviour
     }
     void endArea(object sender, AreaData data)
     {
+        if (data.nextArea == null)
+        {
+            confiner.enabled = false;
+            return;
+        }
         fromPoints = cameraConfinerCollider.points;
         float upY = Mathf.Max(data.nextArea.endCollider.transform.position.y + data.nextArea.endCollider.size.y / 2, data.endArea.startCollider.transform.position.y + data.endArea.startCollider.size.y / 2);
         float downY = Mathf.Min(data.nextArea.endCollider.transform.position.y - data.nextArea.endCollider.size.y / 2, data.endArea.startCollider.transform.position.y - data.endArea.startCollider.size.y / 2);

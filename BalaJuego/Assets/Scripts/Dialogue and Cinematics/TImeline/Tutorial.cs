@@ -150,7 +150,7 @@ namespace tutorial
 
                     break;
                 case Language.English:
-                    tutorial.TutorialText.text = "Your revolver can only hold one bullet. But when it’s OUT OF BULLETS you can press E to SLOW DOWN TIME.";
+                    tutorial.TutorialText.text = "You are OUT OF BULLETS, but you can press E to SLOW DOWN TIME.";
 
                     break;
                 case Language.Catalan:
@@ -195,7 +195,7 @@ namespace tutorial
 
                     break;
                 case Language.English:
-                    tutorial.TutorialText.text = "When time is slowed you can click on CLOSE BULLETS to GRAB THEM and gain ammo.";
+                    tutorial.TutorialText.text = "When time is slowed you can click on CLOSE BULLETS to GRAB THEM and gain ammo. Your revolver can only hold ONE BULLET at a time";
 
                     break;
                 case Language.Catalan:
@@ -227,7 +227,7 @@ namespace tutorial
 
                     break;
                 case Language.English:
-                    tutorial.TutorialText.text = "When time is slowed you can click on ENEMIES BULLETS to GRAB THEM and gain ammo.";
+                    tutorial.TutorialText.text = "When time is slowed you can click on CLOSE BULLETS to GRAB THEM and gain ammo. Your revolver can only hold ONE BULLET at a time";
 
                     break;
                 case Language.Catalan:
